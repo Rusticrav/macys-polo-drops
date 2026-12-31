@@ -54,14 +54,14 @@
             <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Macy's Polo Drops</h1>
             <span id="feed-source-badge" class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#C59B38]/25 text-[#F3D78B] border border-[#C59B38]/40 shrink-0">Verified Snapshot</span>
           </div>
-          <p class="text-xs text-slate-300 truncate">Men's &amp; Women's Polo Ralph Lauren &bull; Sizes S–XL</p>
+          <p class="text-xs text-slate-300 truncate">Men's &amp; Women's Polo Ralph Lauren &bull; Sizes S &amp; M Only</p>
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <button id="header-push-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition border border-white/15">
           <i data-lucide="bell-ring" class="w-3.5 h-3.5 text-[#E4C16B]"></i>
-          <span class="hidden sm:inline" id="header-topic-label">Set Up Push</span>
-          <span class="sm:hidden">Push</span>
+          <span class="hidden sm:inline" id="header-topic-label">Pushover Live</span>
+          <span class="sm:hidden">Pushover</span>
         </button>
       </div>
     </div>
@@ -77,7 +77,7 @@
           <span id="desktop-watchlist-count" class="text-[11px] px-1.5 py-0.2 rounded-full bg-white/15 text-white">0</span>
         </button>
         <button type="button" data-tab="setup" class="desktop-tab px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white transition">
-          iPhone Push &amp; Setup
+          Pushover &amp; Setup
         </button>
       </div>
     </div>
@@ -94,7 +94,7 @@
         <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm">
           <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Matching Deals</div>
           <div id="kpi-count" class="text-2xl font-extrabold text-[#0B1F3A] mt-0.5">0</div>
-          <div class="text-[11px] text-slate-500 mt-0.5">Sizes S–XL tracked</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Sizes S &amp; M Only tracked</div>
         </div>
         <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm">
           <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Deepest Cut</div>
@@ -138,13 +138,11 @@
             <button type="button" data-dept="Women's" class="dept-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Women's Polo</button>
           </div>
 
-          <!-- Size Filter Pills (Strictly S, M, L, XL) -->
-          <div class="flex items-center gap-1.5" role="group" aria-label="Size filter S to XL">
+          <!-- Size Filter Pills (Strictly S & M) -->
+          <div class="flex items-center gap-1.5" role="group" aria-label="Size filter S and M">
             <span class="text-xs font-semibold text-slate-500 mr-1">Sizes:</span>
             <button type="button" data-size="S" class="size-btn w-9 h-8 rounded-lg text-xs font-bold bg-[#0B1F3A] text-white border border-[#0B1F3A] transition">S</button>
             <button type="button" data-size="M" class="size-btn w-9 h-8 rounded-lg text-xs font-bold bg-[#0B1F3A] text-white border border-[#0B1F3A] transition">M</button>
-            <button type="button" data-size="L" class="size-btn w-9 h-8 rounded-lg text-xs font-bold bg-[#0B1F3A] text-white border border-[#0B1F3A] transition">L</button>
-            <button type="button" data-size="XL" class="size-btn w-9 h-8 rounded-lg text-xs font-bold bg-[#0B1F3A] text-white border border-[#0B1F3A] transition">XL</button>
           </div>
         </div>
 
@@ -159,8 +157,8 @@
           </div>
 
           <div class="flex items-center gap-3 min-w-[200px]">
-            <label for="discount-slider" class="text-xs font-semibold text-slate-600 whitespace-nowrap">Min Off: <span id="discount-label" class="text-[#0B1F3A] font-bold">25%</span></label>
-            <input id="discount-slider" type="range" min="0" max="70" step="5" value="25" class="w-full cursor-pointer" />
+            <label for="discount-slider" class="text-xs font-semibold text-slate-600 whitespace-nowrap">Min Off: <span id="discount-label" class="text-[#0B1F3A] font-bold">Any (0%+)</span></label>
+            <input id="discount-slider" type="range" min="0" max="70" step="5" value="0" class="w-full cursor-pointer" />
           </div>
         </div>
       </div>
@@ -186,9 +184,22 @@
       <div id="snapshot-banner" class="rounded-xl bg-[#0B1F3A]/5 border border-[#0B1F3A]/15 px-3.5 py-2.5 flex items-start justify-between gap-3 text-xs text-slate-700">
         <div class="flex items-start gap-2">
           <i data-lucide="info" class="w-4 h-4 text-[#0B1F3A] shrink-0 mt-0.5"></i>
-          <span>All items below link directly to their exact Macy's product page (Web ID included) with verified in-stock S–XL sizes (sold-out sizes crossed out). Connect GitHub Actions in <strong>iPhone Push &amp; Setup</strong> for automatic 30-minute live updates.</span>
+          <span>Alerts fire via Pushover whenever <strong>any Polo Ralph Lauren item marks down</strong> or <strong>restocks</strong> in verified <strong>S or M</strong>.</span>
         </div>
-        <button id="goto-setup-link" type="button" class="shrink-0 font-bold text-[#0B1F3A] underline hover:text-[#C59B38]">Set up</button>
+        <button id="goto-setup-link" type="button" class="shrink-0 font-bold text-[#0B1F3A] underline hover:text-[#C59B38]">Pushover</button>
+      </div>
+
+      <!-- Live Sale Restocks (S & M Only) -->
+      <div id="sale-restocks-section" class="bg-white rounded-2xl p-4 border border-emerald-200/90 shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <h2 class="text-sm font-bold text-[#0B1F3A]">Sale Restocks (S &amp; M Only)</h2>
+            <span id="sale-restocks-count" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold uppercase">Auto-Watching</span>
+          </div>
+          <button id="goto-restock-watch-btn" type="button" class="text-xs font-semibold text-emerald-800 hover:underline">Manage Watchlist &rarr;</button>
+        </div>
+        <div id="sale-restocks-list" class="space-y-2"></div>
       </div>
 
       <!-- Deals Grid -->
@@ -213,10 +224,10 @@
         <div class="flex items-start justify-between gap-2">
           <div>
             <div class="flex items-center gap-2">
-              <h2 class="text-base font-bold text-[#0B1F3A]">Restock Alerts (Out-of-Stock Watcher)</h2>
-              <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold uppercase">Instant Push</span>
+              <h2 class="text-base font-bold text-[#0B1F3A]">Restock Alerts (S &amp; M Only)</h2>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold uppercase">Pushover Urgent</span>
             </div>
-            <p class="text-xs text-slate-500 mt-0.5">Paste any out-of-stock Macy's product link or Web ID. Get notified the moment your size (S–XL) comes back in stock.</p>
+            <p class="text-xs text-slate-500 mt-0.5">All scanned sale items are auto-watched for <strong>S &amp; M</strong> restocks. Paste any specific sold-out Macy's link or Web ID below to watch it even if hidden from sale pages.</p>
           </div>
         </div>
 
@@ -235,11 +246,9 @@
           </div>
           <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-1">
             <div class="flex items-center gap-2">
-              <span class="text-xs font-semibold text-slate-700">Watch Sizes (S–XL):</span>
+              <span class="text-xs font-semibold text-slate-700">Restock Sizes (S &amp; M only):</span>
               <label class="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer"><input type="checkbox" class="restock-size-cb accent-[#0B1F3A]" value="S" checked /> S</label>
               <label class="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer"><input type="checkbox" class="restock-size-cb accent-[#0B1F3A]" value="M" checked /> M</label>
-              <label class="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer"><input type="checkbox" class="restock-size-cb accent-[#0B1F3A]" value="L" checked /> L</label>
-              <label class="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer"><input type="checkbox" class="restock-size-cb accent-[#0B1F3A]" value="XL" checked /> XL</label>
             </div>
             <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 transition inline-flex items-center gap-1.5">
               <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> Watch for Restock
@@ -258,7 +267,7 @@
         <div class="flex items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-bold text-[#0B1F3A]">Custom Markdown Alert Rules</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Track a specific Macy's product link or Polo Ralph Lauren keyword in S, M, L, or XL.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Track a specific Macy's product link or Polo Ralph Lauren keyword in S or M.</p>
           </div>
           <button id="export-config-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0B1F3A] text-white text-xs font-semibold hover:bg-[#16335B] transition shrink-0">
             <i data-lucide="download" class="w-3.5 h-3.5"></i> Export config.json
@@ -293,11 +302,9 @@
 
           <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-1">
             <div class="flex items-center gap-2">
-              <span class="text-xs font-semibold text-slate-700">Sizes (max S–XL):</span>
+              <span class="text-xs font-semibold text-slate-700">Sizes (S &amp; M only):</span>
               <label class="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer"><input type="checkbox" class="rule-size-cb accent-[#0B1F3A]" value="S" checked /> S</label>
               <label class="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer"><input type="checkbox" class="rule-size-cb accent-[#0B1F3A]" value="M" checked /> M</label>
-              <label class="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer"><input type="checkbox" class="rule-size-cb accent-[#0B1F3A]" value="L" checked /> L</label>
-              <label class="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer"><input type="checkbox" class="rule-size-cb accent-[#0B1F3A]" value="XL" checked /> XL</label>
             </div>
             <button type="submit" class="px-4 py-2 rounded-xl bg-[#C59B38] text-[#0B1F3A] text-xs font-bold hover:bg-[#b58c2c] transition inline-flex items-center gap-1.5">
               <i data-lucide="plus" class="w-4 h-4"></i> Add Alert Rule
@@ -322,72 +329,65 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 3: iPHONE PUSH & SETUP ==================== -->
+    <!-- ==================== VIEW 3: PUSHOVER & SETUP ==================== -->
     <section id="view-setup" class="hidden space-y-5">
 
-      <!-- ntfy Push Config Card -->
+      <!-- Pushover Status Card -->
       <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-4">
         <div class="flex items-start justify-between gap-3">
           <div>
-            <h2 class="text-base font-bold text-[#0B1F3A]">iPhone Push Notifications (ntfy.sh)</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Free, instant lock-screen push alerts on iPhone—no Mac or Apple Developer account needed.</p>
+            <h2 class="text-base font-bold text-[#0B1F3A]">iPhone Push Alerts (Pushover)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Connected via GitHub Actions Secrets (<code>PUSHOVER_TOKEN</code> &amp; <code>PUSHOVER_USER</code>). Runs automatically every 30 minutes.</p>
           </div>
-          <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold shrink-0">100% Free</span>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold shrink-0">Active</span>
         </div>
 
-        <div class="space-y-2">
-          <label for="ntfy-topic-input" class="block text-xs font-semibold text-slate-700">Your Private ntfy Topic Name</label>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <div class="flex-1 flex items-center rounded-xl border border-slate-200 bg-slate-50 overflow-hidden focus-within:ring-2 focus-within:ring-[#0B1F3A]/20 focus-within:bg-white">
-              <span class="px-3 text-xs font-mono text-slate-500 bg-slate-100 py-2.5 border-r border-slate-200">ntfy.sh/</span>
-              <input id="ntfy-topic-input" type="text" placeholder="polo-drops-yourname-9482" class="flex-1 px-3 py-2.5 bg-transparent text-sm font-mono focus:outline-none" />
-            </div>
-            <button id="gen-topic-btn" type="button" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition shrink-0">
-              Generate Random
-            </button>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">All Polo Markdowns</div>
+            <div class="font-bold text-[#0B1F3A] mt-0.5">Sizes S &amp; M Only</div>
+            <div class="text-slate-500 mt-0.5">Any price drop, Last Act, Clearance &amp; LTS</div>
           </div>
-          <p class="text-[11px] text-slate-500">Pick a unique, hard-to-guess topic name, then subscribe to that exact name in the free <strong>ntfy</strong> iOS app.</p>
+          <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Sale Restocks</div>
+            <div class="font-bold text-emerald-950 mt-0.5">Strictly S &amp; M Only</div>
+            <div class="text-emerald-800/80 mt-0.5">High-priority Pushover alerts</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Scan Cadence</div>
+            <div class="font-bold text-[#0B1F3A] mt-0.5">Every 30 Minutes</div>
+            <div class="text-slate-500 mt-0.5">GitHub Actions + live feed</div>
+          </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5 pt-1">
-          <button id="save-topic-btn" type="button" class="px-4 py-2.5 rounded-xl bg-[#0B1F3A] text-white text-xs font-semibold hover:bg-[#16335B] transition">
-            Save Topic
-          </button>
-          <button id="test-push-btn" type="button" class="px-4 py-2.5 rounded-xl bg-[#C59B38] text-[#0B1F3A] text-xs font-bold hover:bg-[#b58c2c] transition inline-flex items-center gap-1.5">
-            <i data-lucide="send" class="w-3.5 h-3.5"></i> Send Test Push to iPhone
+          <a href="https://github.com/Rusticrav/macys-polo-drops/actions" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#0B1F3A] text-white text-xs font-semibold hover:bg-[#16335B] transition inline-flex items-center gap-1.5">
+            <i data-lucide="play" class="w-3.5 h-3.5"></i> Run / Test in GitHub Actions
+          </a>
+          <a href="https://pushover.net/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#C59B38] text-[#0B1F3A] text-xs font-bold hover:bg-[#b58c2c] transition inline-flex items-center gap-1.5">
+            <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i> Open Pushover Dashboard
+          </a>
+          <button id="setup-export-config-btn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition inline-flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Export config.json
           </button>
         </div>
-
-        <div id="push-status-box" class="hidden rounded-xl p-3 text-xs font-medium"></div>
       </div>
 
-      <!-- 4-Step iPhone Setup Guide -->
-      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-3.5">
-        <h2 class="text-base font-bold text-[#0B1F3A]">5-Minute No-Mac iPhone Setup</h2>
-        <ol class="space-y-3 text-sm text-slate-700">
+      <!-- How Alerts Work -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-3">
+        <h2 class="text-base font-bold text-[#0B1F3A]">How Your Monitor Works</h2>
+        <ol class="space-y-2.5 text-sm text-slate-700">
           <li class="flex gap-3">
             <span class="w-6 h-6 rounded-full bg-[#0B1F3A] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
-            <div>
-              <strong class="text-slate-900">Install the free "ntfy" app on your iPhone</strong> (App Store), open it, tap <strong>+</strong>, and subscribe to your private topic name from above.
-            </div>
+            <div><strong class="text-slate-900">Automatic 30-Minute Scans:</strong> GitHub Actions runs <code>monitor.py</code> on Macy's Men's &amp; Women's Polo Ralph Lauren Last Act, Clearance, and Sale pages and verifies live sizes on each product page.</div>
           </li>
           <li class="flex gap-3">
             <span class="w-6 h-6 rounded-full bg-[#0B1F3A] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
-            <div>
-              <strong class="text-slate-900">Upload the included zip package to a free GitHub repo:</strong> Unzip <code>macys_polo_notifier.zip</code>, drop in your exported <code>config.json</code> (with your ntfy topic), and upload the files to a new GitHub repository.
-            </div>
+            <div><strong class="text-slate-900">Automatic S &amp; M Sale Restocks:</strong> Every scanned sale item's stock is tracked in <code>seen_deals.json</code>. Whenever a sold-out <strong>Small</strong> or <strong>Medium</strong> comes back in stock, Pushover fires an urgent alert immediately.</div>
           </li>
           <li class="flex gap-3">
             <span class="w-6 h-6 rounded-full bg-[#0B1F3A] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
-            <div>
-              <strong class="text-slate-900">Turn on GitHub Actions &amp; GitHub Pages:</strong> GitHub automatically runs <code>monitor.py</code> every 30 minutes to scan Macy's Men's &amp; Women's Polo Ralph Lauren Last Act/Clearance pages, checks S–XL sizes, pushes instant alerts to your iPhone, and updates <code>deals.json</code>.
-            </div>
-          </li>
-          <li class="flex gap-3">
-            <span class="w-6 h-6 rounded-full bg-[#0B1F3A] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
-            <div>
-              <strong class="text-slate-900">Add to iPhone Home Screen:</strong> Open your GitHub Pages URL in Safari &rarr; tap the <strong>Share</strong> icon &rarr; <strong>Add to Home Screen</strong>. It launches full-screen like a native iOS app.
-            </div>
+            <div><strong class="text-slate-900">Sync Watchlist Changes:</strong> If you add a specific sold-out Macy's link in <strong>Watchlist &amp; Rules</strong>, tap <strong>Export config.json</strong> and paste it into <code>config.json</code> in your GitHub repo.</div>
           </li>
         </ol>
       </div>
@@ -429,7 +429,7 @@
       </button>
       <button type="button" data-tab="setup" class="mobile-tab flex flex-col items-center justify-center py-2 text-slate-500 font-medium">
         <i data-lucide="bell-ring" class="w-5 h-5"></i>
-        <span class="text-[11px] mt-0.5">iPhone Push</span>
+        <span class="text-[11px] mt-0.5">Pushover</span>
       </button>
     </div>
   </nav>
@@ -439,7 +439,8 @@
 
   <script>
     // Verified Macy's Polo Ralph Lauren markdowns (Dec 2026)
-    const ALLOWED_SIZES = ['S', 'M', 'L', 'XL'];
+    const ALLOWED_SIZES = ['S', 'M'];
+    const RESTOCK_SIZES = ['S', 'M'];
 
     const VERIFIED_DEALS = [
       {
@@ -453,7 +454,7 @@
         origPrice: 118.00,
         discountPct: 40,
         reviews: 890,
-        liveSizes: ['S', 'M', 'L', 'XL'],
+        liveSizes: ['S', 'M'],
         url: 'https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-soft-cotton-polo?ID=18154230'
       },
       {
@@ -467,7 +468,7 @@
         origPrice: 198.00,
         discountPct: 40,
         reviews: 90,
-        liveSizes: ['S', 'M', 'L', 'XL'],
+        liveSizes: ['S', 'M'],
         url: 'https://www.macys.com/shop/product/polo-ralph-lauren-mens-big-pony-fleece-baseball-jacket?ID=17950989'
       },
       {
@@ -481,7 +482,7 @@
         origPrice: 198.00,
         discountPct: 40,
         reviews: 36,
-        liveSizes: ['S', 'M', 'L', 'XL'],
+        liveSizes: ['S', 'M'],
         url: 'https://www.macys.com/shop/product/polo-ralph-lauren-mens-houndstooth-regular-fit-estate-rib-vest?ID=26219201'
       },
       {
@@ -495,22 +496,8 @@
         origPrice: 398.00,
         discountPct: 40,
         reviews: 11,
-        liveSizes: ['M', 'L', 'XL'],
+        liveSizes: ['M'],
         url: 'https://www.macys.com/shop/product/polo-ralph-lauren-mens-clarkfield-barn-bi-swing-jacket?ID=26219463'
-      },
-      {
-        id: '26234345',
-        webId: '26234345',
-        title: "Men's Relaxed-Fit Textured Cardigan",
-        color: 'Fawn Gray Heather',
-        department: "Men's",
-        saleTag: 'Clearance',
-        salePrice: 118.80,
-        origPrice: 198.00,
-        discountPct: 40,
-        reviews: 14,
-        liveSizes: ['XL'],
-        url: 'https://www.macys.com/shop/product/polo-ralph-lauren-mens-relaxed-fit-textured-cotton-cardigan?ID=26234345'
       },
       {
         id: '29399628',
@@ -523,7 +510,7 @@
         origPrice: 168.00,
         discountPct: 40,
         reviews: 152,
-        liveSizes: ['S', 'M', 'L', 'XL'],
+        liveSizes: ['S', 'M'],
         url: 'https://www.macys.com/shop/product/polo-ralph-lauren-womens-cable-knit-cotton-crewneck-sweater?ID=29399628'
       },
       {
@@ -548,16 +535,16 @@
         query: "Men's Polo Ralph Lauren (Any Last Act / Clearance)",
         department: "Men's",
         maxPrice: null,
-        minOff: 40,
-        sizes: ['S', 'M', 'L', 'XL']
+        minOff: 1,
+        sizes: ['S', 'M']
       },
       {
         id: 'rule-womens-lastact',
         query: "Women's Polo Ralph Lauren (Any Last Act / Clearance)",
         department: "Women's",
         maxPrice: null,
-        minOff: 40,
-        sizes: ['S', 'M', 'L', 'XL']
+        minOff: 1,
+        sizes: ['S', 'M']
       }
     ];
 
@@ -586,8 +573,8 @@
       lastUpdated: 'Dec 2026 Snapshot',
       dept: 'all',
       tag: 'all',
-      sizes: new Set(['S', 'M', 'L', 'XL']),
-      minDiscount: 25,
+      sizes: new Set(['S', 'M']),
+      minDiscount: 0,
       search: '',
       sort: 'discount_desc',
       savedIds: new Set(loadStore('prl_saved_ids', [])),
@@ -604,7 +591,7 @@
           restockedSizes: []
         }
       ]),
-      ntfyTopic: loadStore('prl_ntfy_topic', '')
+      saleRestocks: []
     };
 
     let toastTimer = null;
@@ -795,15 +782,11 @@
                 <span>View on Macy's</span>
                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
               </a>
-              ${hasLiveSizes && ALLOWED_SIZES.some(sz => !d.liveSizes.includes(sz)) ? `
-              <button type="button" data-watch-restock-id="${escapeHtml(d.id)}" class="watch-restock-btn inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold transition" title="Alert me when sold-out S-XL sizes restock">
+              ${hasLiveSizes && RESTOCK_SIZES.some(sz => !d.liveSizes.includes(sz)) ? `
+              <button type="button" data-watch-restock-id="${escapeHtml(d.id)}" class="watch-restock-btn inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold transition" title="Watch for S or M restock via Pushover">
                 <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
-                <span>Restock</span>
+                <span>Watch S/M</span>
               </button>` : ''}
-              <button type="button" data-push-id="${escapeHtml(d.id)}" class="push-deal-btn inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition" title="Send this deal to your iPhone via ntfy">
-                <i data-lucide="bell" class="w-3.5 h-3.5 text-[#C59B38]"></i>
-                <span>Push</span>
-              </button>
             </div>
           </article>
         `;
@@ -837,7 +820,6 @@
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
                   <a href="${escapeHtml(w.url)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-[#0B1F3A] text-white text-xs font-semibold hover:bg-[#16335B]">Macy's</a>
-                  <button type="button" data-test-restock="${escapeHtml(w.id)}" class="test-restock-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold" title="Test iPhone restock alert">Push</button>
                   <button type="button" data-del-restock="${escapeHtml(w.id)}" class="del-restock-btn p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition" aria-label="Remove restock watch">
                     <i data-lucide="trash-2" class="w-4 h-4"></i>
                   </button>
@@ -900,56 +882,63 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    // ntfy.sh Push Sender
-    async function sendNtfyPush(title, message, clickUrl) {
-      const topic = (state.ntfyTopic || '').trim();
-      if (!topic) {
-        showToast('Set your private ntfy topic in iPhone Push & Setup first.');
-        switchTab('setup');
-        return false;
-      }
-      const statusBox = document.getElementById('push-status-box');
-      try {
-        const res = await fetch('https://ntfy.sh/' + encodeURIComponent(topic), {
-          method: 'POST',
-          headers: {
-            'Title': title,
-            'Priority': 'high',
-            'Tags': 'shopping_bags,fire',
-            'Click': clickUrl || 'https://www.macys.com/shop/sale/clearance-closeout/Brand/Polo%20Ralph%20Lauren?id=54698'
-          },
-          body: message
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        showToast('Push sent to iPhone (ntfy.sh/' + topic + ')!');
-        if (statusBox) {
-          statusBox.className = 'rounded-xl p-3 text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
-          statusBox.textContent = 'Push delivered to ntfy.sh/' + topic + '! Check your iPhone lock screen.';
-        }
-        return true;
-      } catch (err) {
-        showToast('Could not reach ntfy.sh from preview — works when hosted on GitHub Pages.');
-        if (statusBox) {
-          statusBox.className = 'rounded-xl p-3 text-xs font-medium bg-amber-50 text-amber-900 border border-amber-200';
-          statusBox.textContent = 'Browser preview blocked outbound push or network failed. Once hosted on GitHub Pages (or via GitHub Actions monitor.py), pushes to ntfy.sh/' + topic + ' fire automatically.';
-        }
-        return false;
-      }
-    }
+    // Render Live Sale Restocks (S & M Only)
+    function renderSaleRestocks() {
+      const listEl = document.getElementById('sale-restocks-list');
+      const countEl = document.getElementById('sale-restocks-count');
+      if (!listEl) return;
 
-    function updateTopicUI() {
-      const input = document.getElementById('ntfy-topic-input');
-      const lbl = document.getElementById('header-topic-label');
-      if (input) input.value = state.ntfyTopic || '';
-      if (lbl) lbl.textContent = state.ntfyTopic ? 'Push Active' : 'Set Up Push';
+      const items = (state.saleRestocks || []).map(item => {
+        const restocked = normalizeSizes(item.restocked_sizes || item.sizes) || [];
+        const smOnly = restocked.filter(s => RESTOCK_SIZES.includes(s));
+        return Object.assign({}, item, { smSizes: smOnly });
+      }).filter(item => item.smSizes.length > 0);
+
+      if (countEl) {
+        countEl.textContent = items.length > 0 ? (items.length + ' Back in Stock') : 'Auto-Watching';
+      }
+
+      if (items.length === 0) {
+        listEl.innerHTML = `
+          <div class="flex items-center justify-between gap-3 rounded-xl bg-emerald-50/50 border border-emerald-100 px-3 py-2.5 text-xs text-slate-600">
+            <span>No new <strong>S</strong> or <strong>M</strong> sale restocks on the latest scan yet. Pushover will buzz your iPhone automatically the moment a sold-out S or M restocks.</span>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = items.map(item => {
+        const wid = String(item.webId || '').trim();
+        const priceHtml = item.price ? `<span class="font-bold text-[#0B1F3A]">${formatMoney(item.price)}</span>` : '';
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold uppercase">RESTOCKED: ${escapeHtml(item.smSizes.join(', '))}</span>
+                <span class="text-sm font-bold text-slate-900 truncate">${escapeHtml(item.title || "Macy's Polo Sale Item")}</span>
+              </div>
+              <div class="text-xs text-slate-600 mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                ${priceHtml}
+                ${wid ? `<button type="button" data-copy-webid="${escapeHtml(wid)}" class="copy-webid-btn font-mono text-[11px] text-slate-500 hover:text-[#0B1F3A] underline">Web ID: ${escapeHtml(wid)}</button>` : ''}
+              </div>
+            </div>
+            <a href="${escapeHtml(item.url || '#')}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 transition">
+              <span>Buy on Macy's</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
     }
 
     function exportConfigJson() {
       const cfg = {
-        ntfy_topic: state.ntfyTopic || 'CHANGE-ME-polo-drops-1234',
+        restock_sizes: ['S', 'M'],
         allowed_sizes: Array.from(state.sizes).filter(s => ALLOWED_SIZES.includes(s)),
-        min_discount_pct: state.minDiscount,
-        alert_on_tags: ['Last Act', 'Clearance'],
+        min_discount_pct: Math.max(1, state.minDiscount),
+        alert_on_tags: ['Last Act', 'Clearance', 'Limited-Time Special'],
         departments: ["Men's", "Women's"],
         urls: [
           {
@@ -979,7 +968,7 @@
           webId: w.webId || '',
           title: w.title,
           url: w.url,
-          target_sizes: w.targetSizes || ['S', 'M', 'L', 'XL'],
+          target_sizes: (w.targetSizes || ['S', 'M']).filter(s => RESTOCK_SIZES.includes(s)),
           max_price: w.maxPrice || null
         }))
       };
@@ -1034,9 +1023,21 @@
     }
 
     function applyImportedFeed(data, silent) {
+      if (data && Array.isArray(data.restock_alerts)) {
+        state.saleRestocks = data.restock_alerts;
+        data.restock_alerts.forEach(alert => {
+          const match = state.restockWatchlist.find(w => (w.webId && w.webId === String(alert.webId)) || w.url === alert.url);
+          if (match) {
+            match.status = 'restocked';
+            match.restockedSizes = (normalizeSizes(alert.restocked_sizes || alert.sizes) || []).filter(s => RESTOCK_SIZES.includes(s));
+          }
+        });
+        saveStore('prl_restock_watchlist', state.restockWatchlist);
+        renderSaleRestocks();
+      }
       const list = Array.isArray(data) ? data : (Array.isArray(data.deals) ? data.deals : null);
       if (!list || list.length === 0) {
-        if (!silent) showToast('JSON has no deals array.');
+        if (!silent) showToast('Feed loaded (0 new deals; restock status updated).');
         return;
       }
       state.deals = list.map((item, idx) => {
@@ -1059,16 +1060,6 @@
           url: String(item.url || 'https://www.macys.com/shop/sale/clearance-closeout/Brand/Polo%20Ralph%20Lauren?id=54698')
         };
       }).filter(d => !Array.isArray(d.liveSizes) || d.liveSizes.length > 0);
-      if (data && Array.isArray(data.restock_alerts)) {
-        data.restock_alerts.forEach(alert => {
-          const match = state.restockWatchlist.find(w => (w.webId && w.webId === String(alert.webId)) || w.url === alert.url);
-          if (match) {
-            match.status = 'restocked';
-            match.restockedSizes = normalizeSizes(alert.sizes) || [];
-          }
-        });
-        saveStore('prl_restock_watchlist', state.restockWatchlist);
-      }
       state.isLiveFeed = true;
       document.getElementById('feed-source-badge').textContent = 'Live Feed Synced';
       document.getElementById('snapshot-banner').classList.add('hidden');
@@ -1078,7 +1069,7 @@
 
     // Event Wiring
     document.addEventListener('DOMContentLoaded', () => {
-      updateTopicUI();
+      renderSaleRestocks();
       renderDeals();
       tryLoadHostedDeals();
 
@@ -1088,6 +1079,10 @@
       });
       document.getElementById('header-push-btn').addEventListener('click', () => switchTab('setup'));
       document.getElementById('goto-setup-link').addEventListener('click', () => switchTab('setup'));
+      const gotoRestockBtn = document.getElementById('goto-restock-watch-btn');
+      if (gotoRestockBtn) gotoRestockBtn.addEventListener('click', () => switchTab('watchlist'));
+      const setupExportBtn = document.getElementById('setup-export-config-btn');
+      if (setupExportBtn) setupExportBtn.addEventListener('click', exportConfigJson);
 
       // Search & Sort
       document.getElementById('search-input').addEventListener('input', e => {
@@ -1151,7 +1146,7 @@
       const slider = document.getElementById('discount-slider');
       slider.addEventListener('input', e => {
         state.minDiscount = Number(e.target.value);
-        document.getElementById('discount-label').textContent = state.minDiscount + '%';
+        document.getElementById('discount-label').textContent = state.minDiscount === 0 ? 'Any (0%+)' : (state.minDiscount + '%');
         renderDeals();
       });
 
@@ -1159,7 +1154,7 @@
       document.getElementById('reset-filters-btn').addEventListener('click', () => {
         state.dept = 'all';
         state.tag = 'all';
-        state.sizes = new Set(['S', 'M', 'L', 'XL']);
+        state.sizes = new Set(['S', 'M']);
         state.minDiscount = 0;
         state.search = '';
         document.getElementById('search-input').value = '';
@@ -1194,19 +1189,6 @@
           return;
         }
 
-        const pushBtn = e.target.closest('.push-deal-btn');
-        if (pushBtn) {
-          const id = pushBtn.dataset.pushId;
-          const deal = state.deals.find(d => d.id === id);
-          if (!deal) return;
-          const sizesStr = Array.isArray(deal.liveSizes) && deal.liveSizes.length
-            ? deal.liveSizes.join(', ')
-            : 'S, M, L, XL (check live stock)';
-          const msg = `${deal.department} • ${deal.saleTag}${deal.webId ? ' • Web ID ' + deal.webId : ''}\nNow ${formatMoney(deal.salePrice)} (was ${formatMoney(deal.origPrice)}, ${deal.discountPct}% off)\nIn-Stock Sizes: ${sizesStr}`;
-          sendNtfyPush(`Macy's Polo Drop: ${deal.title}`, msg, deal.url);
-          return;
-        }
-
         const copyWidBtn = e.target.closest('.copy-webid-btn');
         if (copyWidBtn) {
           copyTextFallback(copyWidBtn.dataset.copyWebid);
@@ -1219,7 +1201,7 @@
           const id = watchRestockBtn.dataset.watchRestockId;
           const deal = state.deals.find(d => d.id === id);
           if (!deal) return;
-          const missing = ALLOWED_SIZES.filter(sz => !(deal.liveSizes || []).includes(sz));
+          const missing = RESTOCK_SIZES.filter(sz => !(deal.liveSizes || []).includes(sz));
           const exists = state.restockWatchlist.find(w => w.webId === deal.webId || w.url === deal.url);
           if (exists) {
             exists.targetSizes = Array.from(new Set([...(exists.targetSizes || []), ...missing]));
@@ -1229,7 +1211,7 @@
               webId: deal.webId || '',
               title: deal.title,
               url: deal.url,
-              targetSizes: missing.length ? missing : ['S', 'M', 'L', 'XL'],
+              targetSizes: missing.length ? missing : ['S', 'M'],
               maxPrice: Math.ceil(deal.salePrice),
               status: 'watching',
               restockedSizes: []
@@ -1237,16 +1219,6 @@
           }
           saveStore('prl_restock_watchlist', state.restockWatchlist);
           showToast('Watching ' + deal.title + ' for restock in: ' + missing.join(', '));
-          return;
-        }
-
-        const testRestockBtn = e.target.closest('.test-restock-btn');
-        if (testRestockBtn) {
-          const wid = testRestockBtn.dataset.testRestock;
-          const item = state.restockWatchlist.find(w => w.id === wid);
-          if (!item) return;
-          const msg = `BACK IN STOCK!${item.webId ? ' (Web ID: ' + item.webId + ')' : ''}\nSizes available: ${(item.targetSizes || ALLOWED_SIZES).join(', ')}${item.maxPrice ? '\nTarget max price: ' + formatMoney(item.maxPrice) : ''}\nTap to open directly on Macy's.`;
-          sendNtfyPush('RESTOCK ALERT: ' + item.title, msg, item.url);
           return;
         }
 
@@ -1277,7 +1249,7 @@
         if (!rawInput) return;
         const sizes = Array.from(document.querySelectorAll('.restock-size-cb:checked')).map(cb => cb.value);
         if (sizes.length === 0) {
-          showToast('Pick at least one target size (S, M, L, or XL).');
+          showToast('Pick at least one restock size (S or M).');
           return;
         }
         let url = rawInput;
@@ -1319,7 +1291,7 @@
         const minOff = Number(document.getElementById('rule-min-off').value || 0);
         const sizes = Array.from(document.querySelectorAll('.rule-size-cb:checked')).map(cb => cb.value);
         if (sizes.length === 0) {
-          showToast('Select at least one size (S, M, L, or XL).');
+          showToast('Select at least one size (S or M).');
           return;
         }
         state.rules.unshift({
@@ -1344,41 +1316,6 @@
         renderDeals();
         renderWatchlist();
         showToast('Cleared saved deals');
-      });
-
-      // ntfy Controls
-      document.getElementById('gen-topic-btn').addEventListener('click', () => {
-        const rand = Math.random().toString(36).slice(2, 8) + Math.floor(100 + Math.random() * 900);
-        state.ntfyTopic = 'macys-polo-' + rand;
-        saveStore('prl_ntfy_topic', state.ntfyTopic);
-        updateTopicUI();
-        showToast('Generated private topic: ' + state.ntfyTopic);
-      });
-
-      document.getElementById('save-topic-btn').addEventListener('click', () => {
-        const val = document.getElementById('ntfy-topic-input').value.trim().replace(/[^a-zA-Z0-9_-]/g, '');
-        if (!val) {
-          showToast('Enter a valid topic name (letters, numbers, dashes).');
-          return;
-        }
-        state.ntfyTopic = val;
-        saveStore('prl_ntfy_topic', val);
-        updateTopicUI();
-        showToast('Saved ntfy topic: ' + val);
-      });
-
-      document.getElementById('test-push-btn').addEventListener('click', () => {
-        const val = document.getElementById('ntfy-topic-input').value.trim().replace(/[^a-zA-Z0-9_-]/g, '');
-        if (val) {
-          state.ntfyTopic = val;
-          saveStore('prl_ntfy_topic', val);
-          updateTopicUI();
-        }
-        sendNtfyPush(
-          "Macy's Polo Drop: Men's Classic Fit Soft Cotton Polo",
-          "Men's • Clearance\nNow $70.80 (was $118.00, 40% off)\nAvailable Sizes: S, M, L, XL\nTap to open on Macy's!",
-          "https://www.macys.com/shop/sale/clearance-closeout/Brand/Polo%20Ralph%20Lauren?id=54698"
-        );
       });
 
       // JSON File Import
@@ -1420,7 +1357,7 @@
               salePrice: 47.20,
               origPrice: 118.00,
               discountPct: 60,
-              sizes: ["S", "M", "L"],
+              sizes: ["S", "M"],
               url: "https://www.macys.com/shop/product/..."
             }
           ]

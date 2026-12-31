@@ -7,7 +7,7 @@
     "S",
     "M"
   ],
-  "min_discount_pct": 40,
+  "min_discount_pct": 1,
   "alert_on_tags": [
     "Last Act",
     "Clearance",
@@ -41,22 +41,22 @@
   ],
   "custom_rules": [
     {
-      "id": "rule-mens-lastact",
+      "id": "rule-mens-polo-markdowns",
       "query": "Men's Polo Ralph Lauren",
       "department": "Men's",
       "maxPrice": null,
-      "minOff": 40,
+      "minOff": 1,
       "sizes": [
         "S",
         "M"
       ]
     },
     {
-      "id": "rule-womens-lastact",
+      "id": "rule-womens-polo-markdowns",
       "query": "Women's Polo Ralph Lauren",
       "department": "Women's",
       "maxPrice": null,
-      "minOff": 40,
+      "minOff": 1,
       "sizes": [
         "S",
         "M"

@@ -22,13 +22,12 @@ CONFIG_PATH = BASE_DIR / "config.json"
 SEEN_PATH = BASE_DIR / "seen_deals.json"
 DEALS_PATH = BASE_DIR / "deals.json"
 
-ALLOWED_SIZES = {"S", "M", "L", "XL"}
+ALLOWED_SIZES = {"S", "M"}
 RESTOCK_SIZES = {"S", "M"}  # Restock alerts fire strictly for Small and Medium only
 SIZE_MAP = {
     "SMALL": "S", "S": "S",
     "MEDIUM": "M", "M": "M",
-    "LARGE": "L", "L": "L",
-    "X-LARGE": "XL", "XLARGE": "XL", "XL": "XL", "EXTRA LARGE": "XL"
+
 }
 
 
@@ -210,7 +209,7 @@ def scrape_category(page, entry: dict, allowed_sizes: set) -> list:
                 "origPrice": orig_price,
                 "discountPct": discount_pct,
                 "reviews": 0,
-                "sizes": list(sorted(allowed_sizes, key=lambda x: ["S", "M", "L", "XL"].index(x))),
+                "sizes": list(sorted(allowed_sizes, key=lambda x: ["S", "M"].index(x))),
                 "url": full_url,
             })
     except Exception as exc:
@@ -226,9 +225,9 @@ def main():
     pushover_user = os.environ.get("PUSHOVER_USER", "").strip()
     ntfy_topic = (os.environ.get("NTFY_TOPIC") or cfg.get("ntfy_topic", "")).strip()
 
-    allowed_sizes = set(cfg.get("allowed_sizes", ["S", "M", "L", "XL"])) & ALLOWED_SIZES
-    min_discount = int(cfg.get("min_discount_pct", 40))
-    alert_tags = set(cfg.get("alert_on_tags", ["Last Act", "Clearance"]))
+    allowed_sizes = set(cfg.get("allowed_sizes", ["S", "M"])) & ALLOWED_SIZES
+    min_discount = int(cfg.get("min_discount_pct", 1))
+    alert_tags = set(cfg.get("alert_on_tags", ["Last Act", "Clearance", "Limited-Time Special"]))
 
     sale_sizes_state = seen.get("_sale_sizes", {})
     restock_alerts = []
@@ -284,7 +283,7 @@ def main():
                 body = (
                     f"{deal['department']} | {deal['saleTag']} | Web ID: {pid}\n"
                     f"Now ${deal['salePrice']:.2f} (was ${deal['origPrice']:.2f} — {deal['discountPct']}% off, save ${savings:.2f})\n"
-                    f"Sizes (S-XL): {sizes_text}"
+                    f"Sizes (S/M): {sizes_text}"
                 )
                 try:
                     send_push_notification(
@@ -305,7 +304,7 @@ def main():
                 body = (
                     f"SALE ITEM RESTOCKED (S/M)! | {deal['department']} | {deal['saleTag']} | Web ID: {pid}\n"
                     f"Restocked sizes: {', '.join(newly_restocked_sm)}\n"
-                    f"All in-stock (S-XL): {sizes_text}\n"
+                    f"In-stock (S/M): {sizes_text}\n"
                     f"Sale price: ${deal['salePrice']:.2f} (was ${deal['origPrice']:.2f} — {deal['discountPct']}% off)"
                 )
                 try:
