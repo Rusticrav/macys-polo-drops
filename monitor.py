@@ -4,13 +4,14 @@ Macy's Polo Ralph Lauren Markdown & Last Act Monitor
 Checks Men's & Women's Polo Ralph Lauren pages on macys.com,
 filters available sizes strictly to S, M, L, XL, writes deals.json
 for the iPhone Home Screen web app, and sends instant iPhone push
-notifications via ntfy.sh.
+notifications via Pushover (with optional ntfy.sh fallback).
 """
 
 import json
 import os
 import re
 import time
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -59,32 +60,64 @@ def infer_department(title: str, fallback: str) -> str:
     return fallback
 
 
-def send_ntfy_alert(topic: str, deal: dict):
-    if not topic or topic.startswith("CHANGE-ME"):
-        print("Skipping push: set ntfy_topic in config.json (or NTFY_TOPIC secret).")
-        return
-
-    sizes_text = ", ".join(deal["sizes"]) if deal.get("sizes") else "Check Macy's (S-XL filter)"
-    savings = max(0.0, deal["origPrice"] - deal["salePrice"])
-    body = (
-        f"{deal['department']} | {deal['saleTag']}\n"
-        f"Now ${deal['salePrice']:.2f} (was ${deal['origPrice']:.2f} — {deal['discountPct']}% off, save ${savings:.2f})\n"
-        f"Sizes (S-XL): {sizes_text}\n"
-        f"Tap notification to open on Macy's."
-    )
+def send_pushover(token: str, user: str, title: str, message: str, url: str, priority: int = 0):
+    payload = urllib.parse.urlencode({
+        "token": token,
+        "user": user,
+        "title": title[:250],
+        "message": message[:1024],
+        "url": url,
+        "url_title": "Open on Macy's",
+        "priority": str(priority),
+    }).encode("utf-8")
     req = urllib.request.Request(
-        f"https://ntfy.sh/{topic}",
-        data=body.encode("utf-8"),
+        "https://api.pushover.net/1/messages.json",
+        data=payload,
         method="POST",
-        headers={
-            "Title": f"Macy's Polo Drop: {deal['title'][:90]}",
-            "Priority": "high",
-            "Tags": "shopping_bags,fire",
-            "Click": deal["url"],
-        },
     )
     with urllib.request.urlopen(req, timeout=15) as resp:
-        print(f"Push sent ({resp.status}): {deal['title']}")
+        print(f"Pushover sent ({resp.status}): {title}")
+
+
+def send_push_notification(
+    pushover_token: str,
+    pushover_user: str,
+    ntfy_topic: str,
+    title: str,
+    message: str,
+    url: str,
+    urgent: bool = False,
+):
+    sent = False
+    if pushover_token and pushover_user:
+        send_pushover(
+            pushover_token,
+            pushover_user,
+            title=title,
+            message=message,
+            url=url,
+            priority=1 if urgent else 0,
+        )
+        sent = True
+
+    if not sent and ntfy_topic and not ntfy_topic.startswith("CHANGE-ME"):
+        req = urllib.request.Request(
+            f"https://ntfy.sh/{ntfy_topic}",
+            data=message.encode("utf-8"),
+            method="POST",
+            headers={
+                "Title": title[:95],
+                "Priority": "urgent" if urgent else "high",
+                "Tags": "rotating_light,shopping_bags" if urgent else "shopping_bags,fire",
+                "Click": url,
+            },
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            print(f"ntfy push sent ({resp.status}): {title}")
+        sent = True
+
+    if not sent:
+        print("Skipping push: set PUSHOVER_TOKEN + PUSHOVER_USER (or NTFY_TOPIC) in GitHub Secrets.")
 
 
 def fetch_product_sizes(page, url: str) -> list:
@@ -188,7 +221,10 @@ def main():
     cfg = load_json(CONFIG_PATH, {})
     seen = load_json(SEEN_PATH, {})
 
-    topic = os.environ.get("NTFY_TOPIC") or cfg.get("ntfy_topic", "")
+    pushover_token = os.environ.get("PUSHOVER_TOKEN", "").strip()
+    pushover_user = os.environ.get("PUSHOVER_USER", "").strip()
+    ntfy_topic = (os.environ.get("NTFY_TOPIC") or cfg.get("ntfy_topic", "")).strip()
+
     allowed_sizes = set(cfg.get("allowed_sizes", ["S", "M", "L", "XL"])) & ALLOWED_SIZES
     min_discount = int(cfg.get("min_discount_pct", 40))
     alert_tags = set(cfg.get("alert_on_tags", ["Last Act", "Clearance"]))
@@ -226,8 +262,23 @@ def main():
             deal["webId"] = pid
 
             if is_new_or_lower:
+                sizes_text = ", ".join(deal["sizes"])
+                savings = max(0.0, deal["origPrice"] - deal["salePrice"])
+                body = (
+                    f"{deal['department']} | {deal['saleTag']} | Web ID: {pid}\n"
+                    f"Now ${deal['salePrice']:.2f} (was ${deal['origPrice']:.2f} — {deal['discountPct']}% off, save ${savings:.2f})\n"
+                    f"Sizes (S-XL): {sizes_text}"
+                )
                 try:
-                    send_ntfy_alert(topic, deal)
+                    send_push_notification(
+                        pushover_token,
+                        pushover_user,
+                        ntfy_topic,
+                        title=f"Macy's Polo Drop: {deal['title'][:90]}",
+                        message=body,
+                        url=deal["url"],
+                        urgent=False,
+                    )
                     seen[pid] = deal["salePrice"]
                     time.sleep(1.0)
                 except Exception as exc:
@@ -268,26 +319,20 @@ def main():
                     f"BACK IN STOCK! (Web ID: {w_id})\n"
                     f"Restocked sizes (S-XL): {', '.join(newly_restocked)}\n"
                     f"All available target sizes: {', '.join(matched_sizes)}\n"
-                    f"Current price: {price_str}\n"
-                    f"Tap notification to open directly on Macy's."
+                    f"Current price: {price_str}"
                 )
-                if topic and not topic.startswith("CHANGE-ME"):
-                    req = urllib.request.Request(
-                        f"https://ntfy.sh/{topic}",
-                        data=body.encode("utf-8"),
-                        method="POST",
-                        headers={
-                            "Title": f"RESTOCK ALERT: {w_title[:85]}",
-                            "Priority": "urgent",
-                            "Tags": "rotating_light,shopping_bags",
-                            "Click": w_url,
-                        },
+                try:
+                    send_push_notification(
+                        pushover_token,
+                        pushover_user,
+                        ntfy_topic,
+                        title=f"RESTOCK ALERT: {w_title[:85]}",
+                        message=body,
+                        url=w_url,
+                        urgent=True,
                     )
-                    try:
-                        with urllib.request.urlopen(req, timeout=15) as resp:
-                            print(f"Restock push sent ({resp.status}): {w_title} ({newly_restocked})")
-                    except Exception as exc:
-                        print(f"Restock push error for {w_title}: {exc}")
+                except Exception as exc:
+                    print(f"Restock push error for {w_title}: {exc}")
 
             if matched_sizes:
                 restock_alerts.append({
