@@ -39,3 +39,70 @@ jobs:
           git add deals.json seen_deals.json
           git diff --staged --quiet || git commit -m "Update Macy's Polo markdowns"
           git push
+name: Check Macy's Polo Ralph Lauren Markdowns
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      send_test:
+        description: "Send a test Pushover notification to iPhone"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  check-deals:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Send test Pushover notification
+        if: ${{ inputs.send_test }}
+        env:
+          PUSHOVER_TOKEN: ${{ secrets.PUSHOVER_TOKEN }}
+          PUSHOVER_USER: ${{ secrets.PUSHOVER_USER }}
+        run: |
+          python - << 'EOF'
+          import os, urllib.parse, urllib.request
+          data = urllib.parse.urlencode({
+              "token": os.environ["PUSHOVER_TOKEN"],
+              "user": os.environ["PUSHOVER_USER"],
+              "title": "TEST: Macy's Polo Drop",
+              "message": "Men's | Last Act | Sizes: S, M\nYour GitHub -> Pushover -> iPhone alerts are working!",
+              "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-soft-cotton-polo?ID=18154230",
+              "url_title": "Open on Macy's",
+              "priority": "1",
+          }).encode("utf-8")
+          with urllib.request.urlopen("https://api.pushover.net/1/messages.json", data=data, timeout=15) as r:
+              print("Test Pushover sent:", r.status)
+          EOF
+
+      - name: Install Playwright & Chromium
+        run: |
+          pip install playwright
+          playwright install chromium
+
+      - name: Run Macy's Polo monitor
+        env:
+          PUSHOVER_TOKEN: ${{ secrets.PUSHOVER_TOKEN }}
+          PUSHOVER_USER: ${{ secrets.PUSHOVER_USER }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python monitor.py
+
+      - name: Commit updated deals feed
+        run: |
+          git config user.name "Polo Drops Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add deals.json seen_deals.json
+          git diff --staged --quiet || git commit -m "Update Macy's Polo markdowns"
+          git push
