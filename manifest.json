@@ -1,0 +1,9 @@
+{
+  "name": "Macy's Polo Drops",
+  "short_name": "Polo Drops",
+  "description": "Macy's Men's & Women's Polo Ralph Lauren Last Act & Clearance Tracker (Sizes S-XL)",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B1F3A",
+  "theme_color": "#0B1F3A"
+}
