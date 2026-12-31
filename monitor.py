@@ -2,9 +2,9 @@
 """
 Macy's Polo Ralph Lauren Markdown & Last Act Monitor
 Checks Men's & Women's Polo Ralph Lauren pages on macys.com,
-filters available sizes strictly to S, M, L, XL, writes deals.json
-for the iPhone Home Screen web app, and sends instant iPhone push
-notifications via Pushover (with optional ntfy.sh fallback).
+filters markdowns to S, M, L, XL and restock alerts strictly to S and M,
+writes deals.json for the iPhone Home Screen web app, and sends instant
+iPhone push notifications via Pushover (with optional ntfy.sh fallback).
 """
 
 import json
@@ -23,6 +23,7 @@ SEEN_PATH = BASE_DIR / "seen_deals.json"
 DEALS_PATH = BASE_DIR / "deals.json"
 
 ALLOWED_SIZES = {"S", "M", "L", "XL"}
+RESTOCK_SIZES = {"S", "M"}  # Restock alerts fire strictly for Small and Medium only
 SIZE_MAP = {
     "SMALL": "S", "S": "S",
     "MEDIUM": "M", "M": "M",
@@ -229,6 +230,9 @@ def main():
     min_discount = int(cfg.get("min_discount_pct", 40))
     alert_tags = set(cfg.get("alert_on_tags", ["Last Act", "Clearance"]))
 
+    sale_sizes_state = seen.get("_sale_sizes", {})
+    restock_alerts = []
+
     all_deals = {}
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
@@ -255,15 +259,28 @@ def main():
             is_new_or_lower = prev_price is None or deal["salePrice"] < float(prev_price)
 
             live_sizes = [s for s in fetch_product_sizes(page, deal["url"]) if s in allowed_sizes]
+            had_size_history = pid in sale_sizes_state
+            prev_sale_sizes = set(sale_sizes_state.get(pid, []))
+            # Strictly alert on S and M restocks only (never L or XL)
+            newly_restocked_sm = [
+                s for s in live_sizes
+                if s in RESTOCK_SIZES and s not in prev_sale_sizes
+            ] if had_size_history else []
+
+            # Always record current S-XL stock (even if [] = sold out) so future S/M restocks trigger an alert
+            sale_sizes_state[pid] = live_sizes
+
             if not live_sizes:
-                print(f"  Skipping (no S-XL sizes in stock): {deal['title']}")
+                print(f"  Out of stock in S-XL (watching for S/M restock): {deal['title']}")
                 continue
+
             deal["sizes"] = live_sizes
             deal["webId"] = pid
 
+            sizes_text = ", ".join(deal["sizes"])
+            savings = max(0.0, deal["origPrice"] - deal["salePrice"])
+
             if is_new_or_lower:
-                sizes_text = ", ".join(deal["sizes"])
-                savings = max(0.0, deal["origPrice"] - deal["salePrice"])
                 body = (
                     f"{deal['department']} | {deal['saleTag']} | Web ID: {pid}\n"
                     f"Now ${deal['salePrice']:.2f} (was ${deal['origPrice']:.2f} — {deal['discountPct']}% off, save ${savings:.2f})\n"
@@ -283,10 +300,39 @@ def main():
                     time.sleep(1.0)
                 except Exception as exc:
                     print(f"Notification error for {deal['title']}: {exc}")
+            elif newly_restocked_sm:
+                # Same sale price, and S or M just came back in stock!
+                body = (
+                    f"SALE ITEM RESTOCKED (S/M)! | {deal['department']} | {deal['saleTag']} | Web ID: {pid}\n"
+                    f"Restocked sizes: {', '.join(newly_restocked_sm)}\n"
+                    f"All in-stock (S-XL): {sizes_text}\n"
+                    f"Sale price: ${deal['salePrice']:.2f} (was ${deal['origPrice']:.2f} — {deal['discountPct']}% off)"
+                )
+                try:
+                    send_push_notification(
+                        pushover_token,
+                        pushover_user,
+                        ntfy_topic,
+                        title=f"SALE RESTOCK ({'/'.join(newly_restocked_sm)}): {deal['title'][:80]}",
+                        message=body,
+                        url=deal["url"],
+                        urgent=True,
+                    )
+                    restock_alerts.append({
+                        "webId": pid,
+                        "title": deal["title"],
+                        "url": deal["url"],
+                        "sizes": live_sizes,
+                        "restocked_sizes": newly_restocked_sm,
+                        "price": deal["salePrice"],
+                    })
+                    time.sleep(1.0)
+                except Exception as exc:
+                    print(f"Sale restock push error for {deal['title']}: {exc}")
 
             qualifying.append(deal)
 
-        restock_alerts = []
+        # Check Manual Restock Watchlist (strictly S and M only)
         restock_state = seen.get("_restock_sizes", {})
         for watch in cfg.get("restock_watchlist", []):
             w_url = watch.get("url", "")
@@ -294,7 +340,9 @@ def main():
                 continue
             w_id = str(watch.get("webId") or watch.get("id") or abs(hash(w_url)))
             w_title = watch.get("title") or f"Macy's Item #{w_id}"
-            target_sizes = [s for s in watch.get("target_sizes", ["S", "M", "L", "XL"]) if s in ALLOWED_SIZES]
+            target_sizes = [s for s in watch.get("target_sizes", ["S", "M"]) if s in RESTOCK_SIZES]
+            if not target_sizes:
+                target_sizes = ["S", "M"]
             max_price = watch.get("max_price")
 
             print(f"Checking restock watch: {w_title} ({target_sizes})")
@@ -316,9 +364,9 @@ def main():
             if newly_restocked and price_ok:
                 price_str = f"${current_price:.2f}" if current_price is not None else "Check Macy's"
                 body = (
-                    f"BACK IN STOCK! (Web ID: {w_id})\n"
-                    f"Restocked sizes (S-XL): {', '.join(newly_restocked)}\n"
-                    f"All available target sizes: {', '.join(matched_sizes)}\n"
+                    f"BACK IN STOCK (S/M)! (Web ID: {w_id})\n"
+                    f"Restocked sizes: {', '.join(newly_restocked)}\n"
+                    f"Available S/M sizes: {', '.join(matched_sizes)}\n"
                     f"Current price: {price_str}"
                 )
                 try:
@@ -326,7 +374,7 @@ def main():
                         pushover_token,
                         pushover_user,
                         ntfy_topic,
-                        title=f"RESTOCK ALERT: {w_title[:85]}",
+                        title=f"RESTOCK ALERT ({'/'.join(newly_restocked)}): {w_title[:80]}",
                         message=body,
                         url=w_url,
                         urgent=True,
@@ -344,6 +392,7 @@ def main():
                 })
             restock_state[w_id] = matched_sizes
 
+        seen["_sale_sizes"] = sale_sizes_state
         seen["_restock_sizes"] = restock_state
         browser.close()
 
