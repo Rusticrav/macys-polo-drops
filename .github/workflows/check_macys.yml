@@ -1,0 +1,39 @@
+name: Check Macy's Polo Ralph Lauren Markdowns
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check-deals:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Playwright & Chromium
+        run: |
+          pip install playwright
+          playwright install chromium
+
+      - name: Run Macy's Polo monitor
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python monitor.py
+
+      - name: Commit updated deals feed
+        run: |
+          git config user.name "Polo Drops Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add deals.json seen_deals.json
+          git diff --staged --quiet || git commit -m "Update Macy's Polo markdowns"
+          git push
