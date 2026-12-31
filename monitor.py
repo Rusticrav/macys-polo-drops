@@ -209,7 +209,6 @@ def main():
             for deal in scrape_category(page, entry, allowed_sizes):
                 all_deals[deal["id"]] = deal
 
-        # Filter qualifying markdowns and notify on new / deeper drops
         qualifying = []
         for pid, deal in all_deals.items():
             is_big_sale = deal["discountPct"] >= min_discount or deal["saleTag"] in alert_tags
@@ -219,7 +218,6 @@ def main():
             prev_price = seen.get(pid)
             is_new_or_lower = prev_price is None or deal["salePrice"] < float(prev_price)
 
-            # Strictly verify live S-XL sizes on the product page before alerting or saving
             live_sizes = [s for s in fetch_product_sizes(page, deal["url"]) if s in allowed_sizes]
             if not live_sizes:
                 print(f"  Skipping (no S-XL sizes in stock): {deal['title']}")
@@ -237,7 +235,6 @@ def main():
 
             qualifying.append(deal)
 
-        # Check Out-of-Stock Restock Watchlist
         restock_alerts = []
         restock_state = seen.get("_restock_sizes", {})
         for watch in cfg.get("restock_watchlist", []):
@@ -253,7 +250,6 @@ def main():
             live_sizes = fetch_product_sizes(page, w_url)
             matched_sizes = [s for s in live_sizes if s in target_sizes]
 
-            # Extract current price on product page if available
             current_price = None
             try:
                 price_el = page.locator("[data-auto='sale-price'], [data-auto='main-price'], .price").first
@@ -269,14 +265,10 @@ def main():
             if newly_restocked and price_ok:
                 price_str = f"${current_price:.2f}" if current_price is not None else "Check Macy's"
                 body = (
-                    f"BACK IN STOCK! (Web ID: {w_id})
-"
-                    f"Restocked sizes (S-XL): {', '.join(newly_restocked)}
-"
-                    f"All available target sizes: {', '.join(matched_sizes)}
-"
-                    f"Current price: {price_str}
-"
+                    f"BACK IN STOCK! (Web ID: {w_id})\n"
+                    f"Restocked sizes (S-XL): {', '.join(newly_restocked)}\n"
+                    f"All available target sizes: {', '.join(matched_sizes)}\n"
+                    f"Current price: {price_str}\n"
                     f"Tap notification to open directly on Macy's."
                 )
                 if topic and not topic.startswith("CHANGE-ME"):
@@ -305,29 +297,24 @@ def main():
                     "sizes": matched_sizes,
                     "price": current_price,
                 })
-            # Update tracked in-stock sizes so if a size sells out again and later restocks, it alerts again!
             restock_state[w_id] = matched_sizes
 
         seen["_restock_sizes"] = restock_state
         browser.close()
 
-    if qualifying or restock_alerts:
-        DEALS_PATH.write_text(
-            json.dumps(
-                {
-                    "updated_at": datetime.now(timezone.utc).isoformat(),
-                    "deals": sorted(qualifying, key=lambda d: (-d["discountPct"], d["salePrice"])),
-                    "restock_alerts": restock_alerts,
-                },
-                indent=2,
-            ),
-            encoding="utf-8",
-        )
-        SEEN_PATH.write_text(json.dumps(seen, indent=2), encoding="utf-8")
-        print(f"Saved {len(qualifying)} deals and {len(restock_alerts)} restock updates to deals.json")
-    else:
-        SEEN_PATH.write_text(json.dumps(seen, indent=2), encoding="utf-8")
-        print("No new qualifying deals or restocks written.")
+    DEALS_PATH.write_text(
+        json.dumps(
+            {
+                "updated_at": datetime.now(timezone.utc).isoformat(),
+                "deals": sorted(qualifying, key=lambda d: (-d["discountPct"], d["salePrice"])),
+                "restock_alerts": restock_alerts,
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    SEEN_PATH.write_text(json.dumps(seen, indent=2), encoding="utf-8")
+    print(f"Saved {len(qualifying)} deals and {len(restock_alerts)} restock updates to deals.json")
 
 
 if __name__ == "__main__":
