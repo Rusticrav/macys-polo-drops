@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T16:12:37.537587+00:00",
+  "updated_at": "2027-01-01T17:09:42.424830+00:00",
   "deals": [
     {
       "id": "18154230",
@@ -882,18 +882,5 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-lennox-down-hooded-water-resistant-parka?ID=26218659"
     }
   ],
-  "restock_alerts": [
-    {
-      "webId": "29596521",
-      "title": "Men's Hooded Jersey",
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-hooded-jersey?ID=29596521",
-      "sizes": [
-        "M"
-      ],
-      "restocked_sizes": [
-        "M"
-      ],
-      "price": 39.99
-    }
-  ]
+  "restock_alerts": []
 }
