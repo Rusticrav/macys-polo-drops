@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T04:50:47.741239+00:00",
+  "updated_at": "2027-01-01T05:48:52.364835+00:00",
   "deals": [
     {
       "id": "18154230",
@@ -140,6 +140,21 @@
         "S"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-v-neck-t-shirt?ID=10912613"
+    },
+    {
+      "id": "26970608",
+      "webId": "26970608",
+      "title": "Women's Crewneck T-Shirt",
+      "department": "Women's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 40.8,
+      "origPrice": 68.0,
+      "discountPct": 40,
+      "reviews": 24,
+      "sizes": [
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-womens-crew-neck-t-shirt?ID=26970608"
     },
     {
       "id": "26203502",
@@ -762,21 +777,6 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-51-free-bonus-pack-classic-fit-cotton-jersey-crewneck-undershirts?ID=16674087"
     },
     {
-      "id": "26204227",
-      "webId": "26204227",
-      "title": "Men's Double-Knit Flight Bomber Jacket",
-      "department": "Men's",
-      "saleTag": "Men's Sale",
-      "salePrice": 112.5,
-      "origPrice": 150.0,
-      "discountPct": 25,
-      "reviews": 19,
-      "sizes": [
-        "M"
-      ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-double-knit-flight-bomber-jacket?ID=26204227"
-    },
-    {
       "id": "26202910",
       "webId": "26202910",
       "title": "Men's RL Fleece Relaxed-Fit Sweatshirt",
@@ -790,6 +790,21 @@
         "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-rl-fleece-relaxed-fit-sweatshirt?ID=26202910"
+    },
+    {
+      "id": "26204227",
+      "webId": "26204227",
+      "title": "Men's Double-Knit Flight Bomber Jacket",
+      "department": "Men's",
+      "saleTag": "Men's Sale",
+      "salePrice": 112.5,
+      "origPrice": 150.0,
+      "discountPct": 25,
+      "reviews": 19,
+      "sizes": [
+        "S"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-double-knit-flight-bomber-jacket?ID=26204227"
     },
     {
       "id": "26203016",
@@ -1022,5 +1037,18 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-cable-knit-cotton-sweater?ID=10502776"
     }
   ],
-  "restock_alerts": []
+  "restock_alerts": [
+    {
+      "webId": "26204227",
+      "title": "Men's Double-Knit Flight Bomber Jacket",
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-double-knit-flight-bomber-jacket?ID=26204227",
+      "sizes": [
+        "S"
+      ],
+      "restocked_sizes": [
+        "S"
+      ],
+      "price": 112.5
+    }
+  ]
 }
