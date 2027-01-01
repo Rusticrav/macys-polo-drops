@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T06:54:05.959539+00:00",
+  "updated_at": "2027-01-01T08:03:53.804819+00:00",
   "deals": [
     {
       "id": "18154230",
@@ -40,7 +40,7 @@
       "salePrice": 39.99,
       "origPrice": 65.0,
       "discountPct": 38,
-      "reviews": 522,
+      "reviews": 524,
       "sizes": [
         "S",
         "M"
@@ -119,7 +119,7 @@
       "salePrice": 79.99,
       "origPrice": 145.0,
       "discountPct": 45,
-      "reviews": 2739,
+      "reviews": 2775,
       "sizes": [
         "S",
         "M"
@@ -367,12 +367,27 @@
       "salePrice": 89.99,
       "origPrice": 150.0,
       "discountPct": 40,
-      "reviews": 499,
+      "reviews": 506,
       "sizes": [
         "S",
         "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-luxury-jersey-quarter-zip-pullover?ID=17951018"
+    },
+    {
+      "id": "26203332",
+      "webId": "26203332",
+      "title": "Men's Pointelle-Ribbed Regular-Fit Polo Shirt",
+      "department": "Men's",
+      "saleTag": "Clearance",
+      "salePrice": 90.0,
+      "origPrice": 150.0,
+      "discountPct": 40,
+      "reviews": 2,
+      "sizes": [
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-pointelle-ribbed-regular-fit-polo-shirt?ID=26203332"
     },
     {
       "id": "26204497",
@@ -748,6 +763,21 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-double-knit-full-zip-hoodie?ID=25630792"
     },
     {
+      "id": "12984166",
+      "webId": "12984166",
+      "title": "Men's Fleece Hoodie",
+      "department": "Men's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 99.99,
+      "origPrice": 145.0,
+      "discountPct": 31,
+      "reviews": 656,
+      "sizes": [
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-rl-fleece-hoodie?ID=12984166"
+    },
+    {
       "id": "15480721",
       "webId": "15480721",
       "title": "Men's 3-Pack Slim Fit Crewneck Undershirt",
@@ -786,7 +816,7 @@
       "salePrice": 59.62,
       "origPrice": 79.5,
       "discountPct": 25,
-      "reviews": 769,
+      "reviews": 772,
       "sizes": [
         "M"
       ],
@@ -1038,32 +1068,5 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-cable-knit-cotton-sweater?ID=10502776"
     }
   ],
-  "restock_alerts": [
-    {
-      "webId": "26219201",
-      "title": "Men's Houndstooth Regular-Fit Estate-Rib Vest",
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-houndstooth-regular-fit-estate-rib-vest?ID=26219201",
-      "sizes": [
-        "M"
-      ],
-      "restocked_sizes": [
-        "M"
-      ],
-      "price": 118.8
-    },
-    {
-      "webId": "26219428",
-      "title": "Men's Colden Packable Water-Resistant Down Jacket",
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-colden-packable-water-resistant-down-jacket?ID=26219428",
-      "sizes": [
-        "S",
-        "M"
-      ],
-      "restocked_sizes": [
-        "S",
-        "M"
-      ],
-      "price": 159.99
-    }
-  ]
+  "restock_alerts": []
 }
