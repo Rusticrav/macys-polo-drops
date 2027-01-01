@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T13:27:55.229067+00:00",
+  "updated_at": "2027-01-01T14:20:04.941417+00:00",
   "deals": [
     {
       "id": "18154230",
@@ -267,6 +267,21 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-stretch-mesh-polo-shirt?ID=17231142"
     },
     {
+      "id": "29057515",
+      "webId": "29057515",
+      "title": "Men's Garment-Dyed Oxford Shirt",
+      "department": "Men's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 72.0,
+      "origPrice": 120.0,
+      "discountPct": 40,
+      "reviews": 9,
+      "sizes": [
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-garment-dyed-oxford-shirt?ID=29057515"
+    },
+    {
       "id": "24083508",
       "webId": "24083508",
       "title": "Men's Logo Patch Detail Shorts",
@@ -482,21 +497,6 @@
         "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-womens-cable-knit-cotton-full-zip-hoodie-sweater?ID=26970620"
-    },
-    {
-      "id": "24352920",
-      "webId": "24352920",
-      "title": "Women's Crewneck Twist Detail T-Shirt Dress",
-      "department": "Women's",
-      "saleTag": "Clearance",
-      "salePrice": 178.8,
-      "origPrice": 298.0,
-      "discountPct": 40,
-      "reviews": 16,
-      "sizes": [
-        "M"
-      ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-womens-crewneck-twist-detail-t-shirt-dress?ID=24352920"
     },
     {
       "id": "26219463",
@@ -852,21 +852,6 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-womens-water-resistant-long-sleeve-quilt-jacket?ID=19179212"
     },
     {
-      "id": "26218659",
-      "webId": "26218659",
-      "title": "Men's Lennox Down Hooded Water-Resistant Parka",
-      "department": "Men's",
-      "saleTag": "Men's Sale",
-      "salePrice": 448.5,
-      "origPrice": 598.0,
-      "discountPct": 25,
-      "reviews": 12,
-      "sizes": [
-        "S"
-      ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-lennox-down-hooded-water-resistant-parka?ID=26218659"
-    },
-    {
       "id": "10502776",
       "webId": "10502776",
       "title": "Men's Cable-Knit Cotton Sweater",
@@ -882,19 +867,5 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-cable-knit-cotton-sweater?ID=10502776"
     }
   ],
-  "restock_alerts": [
-    {
-      "webId": "17950775",
-      "title": "Men's Double-Knit Jogger Pants",
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-double-knit-jogger-pants?ID=17950775",
-      "sizes": [
-        "S",
-        "M"
-      ],
-      "restocked_sizes": [
-        "S"
-      ],
-      "price": 79.99
-    }
-  ]
+  "restock_alerts": []
 }
