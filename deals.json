@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T14:20:04.941417+00:00",
+  "updated_at": "2027-01-01T15:15:00.679764+00:00",
   "deals": [
     {
       "id": "18154230",
@@ -850,21 +850,6 @@
         "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-womens-water-resistant-long-sleeve-quilt-jacket?ID=19179212"
-    },
-    {
-      "id": "10502776",
-      "webId": "10502776",
-      "title": "Men's Cable-Knit Cotton Sweater",
-      "department": "Men's",
-      "saleTag": "Limited-Time Special",
-      "salePrice": 119.99,
-      "origPrice": 145.0,
-      "discountPct": 17,
-      "reviews": 467,
-      "sizes": [
-        "M"
-      ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-cable-knit-cotton-sweater?ID=10502776"
     }
   ],
   "restock_alerts": []
