@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T17:57:56.671591+00:00",
+  "updated_at": "2027-01-01T18:37:56.548058+00:00",
   "deals": [
     {
       "id": "18154230",
@@ -867,18 +867,5 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-lennox-down-hooded-water-resistant-parka?ID=26218659"
     }
   ],
-  "restock_alerts": [
-    {
-      "webId": "17951071",
-      "title": "Men's The Beaton Quilted Utility Vest",
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-the-beaton-quilted-utility-vest?ID=17951071",
-      "sizes": [
-        "S"
-      ],
-      "restocked_sizes": [
-        "S"
-      ],
-      "price": 159.99
-    }
-  ]
+  "restock_alerts": []
 }
