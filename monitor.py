@@ -135,8 +135,16 @@ def extract_products_from_xapi(data: dict, url: str, dept_default: str, label_de
         title = str(detail.get("name") or "").strip()
         if not title:
             continue
-        brand = str(detail.get("brand") or "").lower()
-        if brand and "ralph lauren" not in brand and "polo" not in brand:
+        brand = str(detail.get("brand") or "").strip().lower()
+        title_low = title.lower()
+        ident = prod.get("identifier", {})
+        rel_url_check = str(ident.get("productUrl") or "").lower()
+        # Strictly Polo Ralph Lauren ONLY — block Lauren Ralph Lauren, Ralph Lauren Home, etc.
+        if "lauren ralph lauren" in brand or "lauren ralph lauren" in title_low or "lauren-ralph-lauren" in rel_url_check:
+            continue
+        if brand and "polo ralph lauren" not in brand:
+            continue
+        if not brand and "polo-ralph-lauren" not in rel_url_check and "polo" not in title_low:
             continue
 
         dept = infer_department(title, dept_default)
