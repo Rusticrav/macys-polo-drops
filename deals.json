@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T05:48:52.364835+00:00",
+  "updated_at": "2027-01-01T06:54:05.959539+00:00",
   "deals": [
     {
       "id": "18154230",
@@ -375,21 +375,6 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-luxury-jersey-quarter-zip-pullover?ID=17951018"
     },
     {
-      "id": "26203332",
-      "webId": "26203332",
-      "title": "Men's Pointelle-Ribbed Regular-Fit Polo Shirt",
-      "department": "Men's",
-      "saleTag": "Clearance",
-      "salePrice": 90.0,
-      "origPrice": 150.0,
-      "discountPct": 40,
-      "reviews": 2,
-      "sizes": [
-        "M"
-      ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-pointelle-ribbed-regular-fit-polo-shirt?ID=26203332"
-    },
-    {
       "id": "26204497",
       "webId": "26204497",
       "title": "Men's New York Embroidery Regular-Fit Sweatshirt",
@@ -438,6 +423,21 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-logo-fleece-regular-fit-hoodie?ID=26202907"
     },
     {
+      "id": "26219201",
+      "webId": "26219201",
+      "title": "Men's Houndstooth Regular-Fit Estate-Rib Vest",
+      "department": "Men's",
+      "saleTag": "Clearance",
+      "salePrice": 118.8,
+      "origPrice": 198.0,
+      "discountPct": 40,
+      "reviews": 37,
+      "sizes": [
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-houndstooth-regular-fit-estate-rib-vest?ID=26219201"
+    },
+    {
       "id": "21357049",
       "webId": "21357049",
       "title": "Men's Double-Knit Camp Shirt",
@@ -467,6 +467,22 @@
         "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-hybrid-mockneck-regular-fit-full-zip-cardigan?ID=26234357"
+    },
+    {
+      "id": "26219428",
+      "webId": "26219428",
+      "title": "Men's Colden Packable Water-Resistant Down Jacket",
+      "department": "Men's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 159.99,
+      "origPrice": 268.0,
+      "discountPct": 40,
+      "reviews": 44,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-colden-packable-water-resistant-down-jacket?ID=26219428"
     },
     {
       "id": "17951071",
@@ -513,6 +529,21 @@
         "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-womens-crewneck-twist-detail-t-shirt-dress?ID=24352920"
+    },
+    {
+      "id": "26219463",
+      "webId": "26219463",
+      "title": "Men's Clarkfield Bi-Swing Cotton-Blend Regular-Fit Jacket",
+      "department": "Men's",
+      "saleTag": "Clearance",
+      "salePrice": 238.8,
+      "origPrice": 398.0,
+      "discountPct": 40,
+      "reviews": 11,
+      "sizes": [
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-clarkfield-barn-bi-swing-jacket?ID=26219463"
     },
     {
       "id": "24083516",
@@ -717,21 +748,6 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-double-knit-full-zip-hoodie?ID=25630792"
     },
     {
-      "id": "12984166",
-      "webId": "12984166",
-      "title": "Men's Fleece Hoodie",
-      "department": "Men's",
-      "saleTag": "Limited-Time Special",
-      "salePrice": 99.99,
-      "origPrice": 145.0,
-      "discountPct": 31,
-      "reviews": 656,
-      "sizes": [
-        "M"
-      ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-rl-fleece-hoodie?ID=12984166"
-    },
-    {
       "id": "15480721",
       "webId": "15480721",
       "title": "Men's 3-Pack Slim Fit Crewneck Undershirt",
@@ -929,21 +945,6 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-womens-fair-isle-short-sleeve-sweater?ID=27270091"
     },
     {
-      "id": "26245487",
-      "webId": "26245487",
-      "title": "Men's Polo Soft Modern-Fit Knit Broken-Twill Suit Jacket",
-      "department": "Men's",
-      "saleTag": "Men's Sale",
-      "salePrice": 261.0,
-      "origPrice": 348.0,
-      "discountPct": 25,
-      "reviews": 3,
-      "sizes": [
-        "M"
-      ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-polo-soft-modern-fit-knit-broken-twill-suit-jacket?ID=26245487"
-    },
-    {
       "id": "27270054",
       "webId": "27270054",
       "title": "Women's Cable-Knit Wool-Cashmere Blend Cardigan Sweater",
@@ -1039,16 +1040,30 @@
   ],
   "restock_alerts": [
     {
-      "webId": "26204227",
-      "title": "Men's Double-Knit Flight Bomber Jacket",
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-double-knit-flight-bomber-jacket?ID=26204227",
+      "webId": "26219201",
+      "title": "Men's Houndstooth Regular-Fit Estate-Rib Vest",
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-houndstooth-regular-fit-estate-rib-vest?ID=26219201",
       "sizes": [
-        "S"
+        "M"
       ],
       "restocked_sizes": [
-        "S"
+        "M"
       ],
-      "price": 112.5
+      "price": 118.8
+    },
+    {
+      "webId": "26219428",
+      "title": "Men's Colden Packable Water-Resistant Down Jacket",
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-colden-packable-water-resistant-down-jacket?ID=26219428",
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "restocked_sizes": [
+        "S",
+        "M"
+      ],
+      "price": 159.99
     }
   ]
 }
