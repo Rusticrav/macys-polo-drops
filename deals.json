@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T20:28:24.708975+00:00",
+  "updated_at": "2027-01-01T21:07:54.281481+00:00",
   "deals": [
     {
       "id": "18154230",
@@ -576,22 +576,6 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-the-iconic-cotton-oxford-shirt?ID=15912848"
     },
     {
-      "id": "12997614",
-      "webId": "12997614",
-      "title": "Men's Classic-Fit Oxford Shirt",
-      "department": "Men's",
-      "saleTag": "Limited-Time Special",
-      "salePrice": 79.99,
-      "origPrice": 130.0,
-      "discountPct": 38,
-      "reviews": 443,
-      "sizes": [
-        "S",
-        "M"
-      ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-oxford-shirt?ID=12997614"
-    },
-    {
       "id": "17950775",
       "webId": "17950775",
       "title": "Men's Double-Knit Jogger Pants",
@@ -606,6 +590,22 @@
         "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-double-knit-jogger-pants?ID=17950775"
+    },
+    {
+      "id": "12997614",
+      "webId": "12997614",
+      "title": "Men's Classic-Fit Oxford Shirt",
+      "department": "Men's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 79.99,
+      "origPrice": 130.0,
+      "discountPct": 38,
+      "reviews": 443,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-oxford-shirt?ID=12997614"
     },
     {
       "id": "16800183",
@@ -884,19 +884,5 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-lennox-down-hooded-water-resistant-parka?ID=26218659"
     }
   ],
-  "restock_alerts": [
-    {
-      "webId": "26203016",
-      "title": "Men's Polo Bear Long-Sleeve Graphic Hoodie",
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-polo-bear-long-sleeve-graphic-hoodie?ID=26203016",
-      "sizes": [
-        "S",
-        "M"
-      ],
-      "restocked_sizes": [
-        "S"
-      ],
-      "price": 141.0
-    }
-  ]
+  "restock_alerts": []
 }
