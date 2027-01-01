@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T22:33:01.685018+00:00",
+  "updated_at": "2027-01-01T23:24:24.081296+00:00",
   "deals": [
     {
       "id": "18154230",
@@ -494,6 +494,7 @@
       "discountPct": 40,
       "reviews": 24,
       "sizes": [
+        "S",
         "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-womens-cable-knit-cotton-full-zip-hoodie-sweater?ID=26970620"
@@ -885,16 +886,17 @@
   ],
   "restock_alerts": [
     {
-      "webId": "12201491",
-      "title": "Men's Beaton Quilted Water-Repellent Full-Zip Jacket",
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-beaton-quilted-water-repellent-full-zip-jacket?ID=12201491",
+      "webId": "26970620",
+      "title": "Women's Cable-Knit Cotton Full-Zip Hoodie Sweater",
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-womens-cable-knit-cotton-full-zip-hoodie-sweater?ID=26970620",
       "sizes": [
+        "S",
         "M"
       ],
       "restocked_sizes": [
-        "M"
+        "S"
       ],
-      "price": 179.99
+      "price": 178.8
     }
   ]
 }
