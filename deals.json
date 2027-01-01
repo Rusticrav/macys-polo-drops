@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T15:15:00.679764+00:00",
+  "updated_at": "2027-01-01T16:12:37.537587+00:00",
   "deals": [
     {
       "id": "18154230",
@@ -125,6 +125,21 @@
         "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-estate-rib-cotton-quarter-zip-pullover?ID=4589776"
+    },
+    {
+      "id": "29596521",
+      "webId": "29596521",
+      "title": "Men's Hooded Jersey",
+      "department": "Men's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 39.99,
+      "origPrice": 69.5,
+      "discountPct": 42,
+      "reviews": 46,
+      "sizes": [
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-hooded-jersey?ID=29596521"
     },
     {
       "id": "10912613",
@@ -850,7 +865,35 @@
         "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-womens-water-resistant-long-sleeve-quilt-jacket?ID=19179212"
+    },
+    {
+      "id": "26218659",
+      "webId": "26218659",
+      "title": "Men's Lennox Down Hooded Water-Resistant Parka",
+      "department": "Men's",
+      "saleTag": "Men's Sale",
+      "salePrice": 448.5,
+      "origPrice": 598.0,
+      "discountPct": 25,
+      "reviews": 12,
+      "sizes": [
+        "S"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-lennox-down-hooded-water-resistant-parka?ID=26218659"
     }
   ],
-  "restock_alerts": []
+  "restock_alerts": [
+    {
+      "webId": "29596521",
+      "title": "Men's Hooded Jersey",
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-hooded-jersey?ID=29596521",
+      "sizes": [
+        "M"
+      ],
+      "restocked_sizes": [
+        "M"
+      ],
+      "price": 39.99
+    }
+  ]
 }
