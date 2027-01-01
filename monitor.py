@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """
-Macy's Polo Ralph Lauren Markdown & Last Act Monitor
-Checks Men's & Women's Polo Ralph Lauren pages on macys.com,
-filters markdowns to S, M, L, XL and restock alerts strictly to S and M,
-writes deals.json for the iPhone Home Screen web app, and sends instant
-iPhone push notifications via Pushover (with optional ntfy.sh fallback).
+Macy's Polo Ralph Lauren Markdown & Last Act Monitor (Stealth + xAPI Edition)
+Checks Men's & Women's Polo Ralph Lauren pages on macys.com using:
+  1) Macy's xAPI JSON endpoint via curl_cffi (Chrome TLS impersonation)
+  2) Stealth Playwright Chromium fallback with diagnostic logging
+Filters strictly to S and M, notifies on ANY Polo markdown (1%+ off,
+Last Act, Clearance, Limited-Time Special) and automatic S/M sale restocks
+via Pushover.
 """
 
 import json
@@ -17,17 +19,21 @@ from datetime import datetime, timezone
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
+try:
+    from curl_cffi import requests as cffi_requests
+except Exception:
+    cffi_requests = None
+
 BASE_DIR = Path(__file__).resolve().parent
 CONFIG_PATH = BASE_DIR / "config.json"
 SEEN_PATH = BASE_DIR / "seen_deals.json"
 DEALS_PATH = BASE_DIR / "deals.json"
 
 ALLOWED_SIZES = {"S", "M"}
-RESTOCK_SIZES = {"S", "M"}  # Restock alerts fire strictly for Small and Medium only
+RESTOCK_SIZES = {"S", "M"}
 SIZE_MAP = {
     "SMALL": "S", "S": "S",
     "MEDIUM": "M", "M": "M",
-
 }
 
 
@@ -43,7 +49,7 @@ def load_json(path: Path, default):
 def parse_price(text: str):
     if not text:
         return None
-    m = re.search(r"\$([0-9,]+(?:\.[0-9]{2})?)", text)
+    m = re.search(r"\$([0-9,]+(?:\.[0-9]{2})?)", str(text))
     if not m:
         return None
     return float(m.group(1).replace(",", ""))
@@ -82,13 +88,11 @@ def send_pushover(token: str, user: str, title: str, message: str, url: str, pri
 def send_push_notification(
     pushover_token: str,
     pushover_user: str,
-    ntfy_topic: str,
     title: str,
     message: str,
     url: str,
     urgent: bool = False,
 ):
-    sent = False
     if pushover_token and pushover_user:
         send_pushover(
             pushover_token,
@@ -98,39 +102,162 @@ def send_push_notification(
             url=url,
             priority=1 if urgent else 0,
         )
-        sent = True
+    else:
+        print("Skipping push: set PUSHOVER_TOKEN + PUSHOVER_USER in GitHub Secrets.")
 
-    if not sent and ntfy_topic and not ntfy_topic.startswith("CHANGE-ME"):
-        req = urllib.request.Request(
-            f"https://ntfy.sh/{ntfy_topic}",
-            data=message.encode("utf-8"),
-            method="POST",
-            headers={
-                "Title": title[:95],
-                "Priority": "urgent" if urgent else "high",
-                "Tags": "rotating_light,shopping_bags" if urgent else "shopping_bags,fire",
-                "Click": url,
-            },
+
+def scrape_via_xapi(entry: dict, allowed_sizes: set) -> list:
+    """Try Macy's internal xAPI JSON endpoint with Chrome TLS impersonation."""
+    if cffi_requests is None:
+        return []
+    url = entry["url"]
+    dept_default = entry.get("department", "Men's")
+    label_default = entry.get("label", "Clearance")
+
+    parsed = urllib.parse.urlparse(url)
+    xapi_url = f"https://www.macys.com/xapi/discover/v1/page?pathname={urllib.parse.quote(parsed.path)}"
+    if parsed.query:
+        xapi_url += f"&{parsed.query}"
+
+    headers = {
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": url,
+        "Origin": "https://www.macys.com",
+    }
+    try:
+        resp = cffi_requests.get(xapi_url, headers=headers, impersonate="chrome124", timeout=20)
+        print(f"  [xAPI] HTTP {resp.status_code} ({len(resp.text)} bytes) for {label_default}")
+        if resp.status_code != 200 or not resp.text.strip().startswith("{"):
+            return []
+        data = resp.json()
+    except Exception as exc:
+        print(f"  [xAPI] Error: {exc}")
+        return []
+
+    deals = []
+    # Walk JSON recursively for product objects with identifier/detail/pricing
+    def walk(obj):
+        if isinstance(obj, dict):
+            if "id" in obj and isinstance(obj.get("detail"), dict) and isinstance(obj.get("pricing"), dict):
+                yield obj
+            for v in obj.values():
+                yield from walk(v)
+        elif isinstance(obj, list):
+            for item in obj:
+                yield from walk(item)
+
+    seen_ids = set()
+    for prod in walk(data):
+        pid = str(prod.get("id", "")).strip()
+        if not pid or pid in seen_ids:
+            continue
+        seen_ids.add(pid)
+        detail = prod.get("detail", {})
+        title = str(detail.get("name") or "").strip()
+        if not title:
+            continue
+        dept = infer_department(title, dept_default)
+        if dept == "Kids":
+            continue
+
+        # Extract pricing
+        pricing_blob = json.dumps(prod.get("pricing", {}))
+        prices = re.findall(r"\$([0-9,]+(?:\.[0-9]{2})?)", pricing_blob)
+        nums = [float(p.replace(",", "")) for p in prices]
+        if not nums:
+            continue
+        sale_price = min(nums)
+        orig_price = max(nums)
+        discount_pct = int(round(((orig_price - sale_price) / orig_price) * 100)) if orig_price > sale_price else 0
+
+        blob_low = (pricing_blob + " " + json.dumps(prod.get("badges", {}))).lower()
+        if "last act" in blob_low or "last-act" in url.lower():
+            sale_tag = "Last Act"
+        elif "clearance" in blob_low:
+            sale_tag = "Clearance"
+        elif "limited-time" in blob_low:
+            sale_tag = "Limited-Time Special"
+        else:
+            sale_tag = label_default
+
+        ident = prod.get("identifier", {})
+        rel_url = ident.get("productUrl") or f"/shop/product/?ID={pid}"
+        full_url = rel_url if rel_url.startswith("http") else f"https://www.macys.com{rel_url}"
+
+        deals.append({
+            "id": pid,
+            "webId": pid,
+            "title": title,
+            "department": dept,
+            "saleTag": sale_tag,
+            "salePrice": sale_price,
+            "origPrice": orig_price,
+            "discountPct": discount_pct,
+            "reviews": 0,
+            "sizes": list(sorted(allowed_sizes, key=lambda x: ["S", "M"].index(x))),
+            "url": full_url,
+        })
+    print(f"  [xAPI] Extracted {len(deals)} products for {label_default}")
+    return deals
+
+
+def fetch_product_sizes_xapi(prod_id: str) -> list:
+    """Try checking live S/M availability via Macy's product xAPI."""
+    if cffi_requests is None or not prod_id.isdigit():
+        return []
+    api_url = f"https://www.macys.com/xapi/digital/v1/product/{prod_id}"
+    try:
+        resp = cffi_requests.get(
+            api_url,
+            headers={"Accept": "application/json", "Referer": f"https://www.macys.com/shop/product/?ID={prod_id}"},
+            impersonate="chrome124",
+            timeout=15,
         )
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            print(f"ntfy push sent ({resp.status}): {title}")
-        sent = True
+        if resp.status_code != 200 or not resp.text.strip().startswith("{"):
+            return []
+        data = resp.json()
+        found = []
+        # Inspect traits.sizes.sizeMap / availability
+        def walk_sizes(obj):
+            if isinstance(obj, dict):
+                name = str(obj.get("name") or obj.get("displayName") or "").strip().upper()
+                avail = obj.get("available")
+                if name in SIZE_MAP and avail is True:
+                    mapped = SIZE_MAP[name]
+                    if mapped in ALLOWED_SIZES and mapped not in found:
+                        found.append(mapped)
+                for v in obj.values():
+                    walk_sizes(v)
+            elif isinstance(obj, list):
+                for item in obj:
+                    walk_sizes(item)
+        walk_sizes(data)
+        return found
+    except Exception:
+        return []
 
-    if not sent:
-        print("Skipping push: set PUSHOVER_TOKEN + PUSHOVER_USER (or NTFY_TOPIC) in GitHub Secrets.")
 
-
-def fetch_product_sizes(page, url: str) -> list:
-    """Visit a product page and extract ONLY actually in-stock sizes within S, M, L, XL."""
+def fetch_product_sizes(page, url: str, prod_id: str = "") -> list:
+    """Check live S/M sizes via xAPI first, then stealth Playwright fallback."""
+    if prod_id:
+        xapi_sizes = fetch_product_sizes_xapi(prod_id)
+        if xapi_sizes:
+            return xapi_sizes
     found = []
     try:
-        page.goto(url, wait_until="domcontentloaded", timeout=25000)
-        page.wait_for_timeout(1800)
+        resp = page.goto(url, wait_until="domcontentloaded", timeout=25000)
+        page.wait_for_timeout(2000)
+        status = resp.status if resp else 0
+        title = page.title()
+        if status == 403 or "access denied" in title.lower():
+            print(f"  [Blocked HTTP {status}] {title} on {url}")
+            return []
         body_text = page.locator("body").inner_text().lower()
         if "this item is unavailable" in body_text or "currently unavailable" in body_text:
             print(f"  Skipping unavailable item: {url}")
             return []
-        swatches = page.locator("li[data-auto='size-tile'], button[data-auto='size-tile'], .size-swatch")
+        swatches = page.locator("li[data-auto='size-tile'], button[data-auto='size-tile'], .size-swatch, [data-auto='size-chip']")
         count = swatches.count()
         for i in range(min(count, 25)):
             el = swatches.nth(i)
@@ -150,15 +277,29 @@ def fetch_product_sizes(page, url: str) -> list:
 
 
 def scrape_category(page, entry: dict, allowed_sizes: set) -> list:
-    deals = []
     url = entry["url"]
     dept_default = entry.get("department", "Men's")
     label_default = entry.get("label", "Clearance")
     print(f"Scanning {dept_default} ({label_default}): {url}")
+
+    # 1. Try fast xAPI with Chrome TLS impersonation first
+    xapi_deals = scrape_via_xapi(entry, allowed_sizes)
+    if xapi_deals:
+        return xapi_deals
+
+    # 2. Fallback to stealth Playwright Chromium
+    deals = []
     try:
-        page.goto(url, wait_until="domcontentloaded", timeout=35000)
-        page.wait_for_timeout(3000)
-        cards = page.locator("li.cell.productThumbnailItem, div.productThumbnail")
+        resp = page.goto(url, wait_until="domcontentloaded", timeout=35000)
+        page.wait_for_timeout(3500)
+        status = resp.status if resp else 0
+        page_title = page.title()
+        print(f"  [Browser] HTTP {status} | Title: {page_title!r}")
+        if status == 403 or "access denied" in page_title.lower():
+            print("  [Browser] Blocked by Macy's Akamai bot protection from GitHub IP.")
+            return []
+
+        cards = page.locator("li.cell.productThumbnailItem, div.productThumbnail, li[data-auto='product-thumbnail'], div[data-auto='product-card']")
         count = cards.count()
         print(f"  Found {count} candidate items")
         for i in range(min(count, 40)):
@@ -202,6 +343,7 @@ def scrape_category(page, entry: dict, allowed_sizes: set) -> list:
 
             deals.append({
                 "id": prod_id,
+                "webId": prod_id,
                 "title": title,
                 "department": dept,
                 "saleTag": sale_tag,
@@ -223,7 +365,6 @@ def main():
 
     pushover_token = os.environ.get("PUSHOVER_TOKEN", "").strip()
     pushover_user = os.environ.get("PUSHOVER_USER", "").strip()
-    ntfy_topic = (os.environ.get("NTFY_TOPIC") or cfg.get("ntfy_topic", "")).strip()
 
     allowed_sizes = set(cfg.get("allowed_sizes", ["S", "M"])) & ALLOWED_SIZES
     min_discount = int(cfg.get("min_discount_pct", 1))
@@ -234,14 +375,23 @@ def main():
 
     all_deals = {}
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
+        browser = p.chromium.launch(
+            headless=True,
+            args=[
+                "--disable-blink-features=AutomationControlled",
+                "--no-sandbox",
+            ],
+        )
         context = browser.new_context(
             user_agent=(
-                "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) "
-                "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
             ),
-            viewport={"width": 390, "height": 844},
+            viewport={"width": 1440, "height": 900},
+            locale="en-US",
+            timezone_id="America/New_York",
         )
+        context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
         page = context.new_page()
 
         for entry in cfg.get("urls", []):
@@ -257,20 +407,18 @@ def main():
             prev_price = seen.get(pid)
             is_new_or_lower = prev_price is None or deal["salePrice"] < float(prev_price)
 
-            live_sizes = [s for s in fetch_product_sizes(page, deal["url"]) if s in allowed_sizes]
+            live_sizes = [s for s in fetch_product_sizes(page, deal["url"], pid) if s in allowed_sizes]
             had_size_history = pid in sale_sizes_state
             prev_sale_sizes = set(sale_sizes_state.get(pid, []))
-            # Strictly alert on S and M restocks only (never L or XL)
             newly_restocked_sm = [
                 s for s in live_sizes
                 if s in RESTOCK_SIZES and s not in prev_sale_sizes
             ] if had_size_history else []
 
-            # Always record current S-XL stock (even if [] = sold out) so future S/M restocks trigger an alert
             sale_sizes_state[pid] = live_sizes
 
             if not live_sizes:
-                print(f"  Out of stock in S-XL (watching for S/M restock): {deal['title']}")
+                print(f"  Out of stock in S/M (watching for restock): {deal['title']}")
                 continue
 
             deal["sizes"] = live_sizes
@@ -289,7 +437,6 @@ def main():
                     send_push_notification(
                         pushover_token,
                         pushover_user,
-                        ntfy_topic,
                         title=f"Macy's Polo Drop: {deal['title'][:90]}",
                         message=body,
                         url=deal["url"],
@@ -300,7 +447,6 @@ def main():
                 except Exception as exc:
                     print(f"Notification error for {deal['title']}: {exc}")
             elif newly_restocked_sm:
-                # Same sale price, and S or M just came back in stock!
                 body = (
                     f"SALE ITEM RESTOCKED (S/M)! | {deal['department']} | {deal['saleTag']} | Web ID: {pid}\n"
                     f"Restocked sizes: {', '.join(newly_restocked_sm)}\n"
@@ -311,7 +457,6 @@ def main():
                     send_push_notification(
                         pushover_token,
                         pushover_user,
-                        ntfy_topic,
                         title=f"SALE RESTOCK ({'/'.join(newly_restocked_sm)}): {deal['title'][:80]}",
                         message=body,
                         url=deal["url"],
@@ -331,7 +476,6 @@ def main():
 
             qualifying.append(deal)
 
-        # Check Manual Restock Watchlist (strictly S and M only)
         restock_state = seen.get("_restock_sizes", {})
         for watch in cfg.get("restock_watchlist", []):
             w_url = watch.get("url", "")
@@ -345,7 +489,7 @@ def main():
             max_price = watch.get("max_price")
 
             print(f"Checking restock watch: {w_title} ({target_sizes})")
-            live_sizes = fetch_product_sizes(page, w_url)
+            live_sizes = fetch_product_sizes(page, w_url, w_id)
             matched_sizes = [s for s in live_sizes if s in target_sizes]
 
             current_price = None
@@ -372,7 +516,6 @@ def main():
                     send_push_notification(
                         pushover_token,
                         pushover_user,
-                        ntfy_topic,
                         title=f"RESTOCK ALERT ({'/'.join(newly_restocked)}): {w_title[:80]}",
                         message=body,
                         url=w_url,
