@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T02:46:26.783027+00:00",
+  "updated_at": "2027-01-01T03:46:29.813816+00:00",
   "deals": [
     {
       "id": "18154230",
@@ -762,22 +762,6 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-51-free-bonus-pack-classic-fit-cotton-jersey-crewneck-undershirts?ID=16674087"
     },
     {
-      "id": "26202910",
-      "webId": "26202910",
-      "title": "Men's RL Fleece Relaxed-Fit Sweatshirt",
-      "department": "Men's",
-      "saleTag": "Men's Sale",
-      "salePrice": 112.5,
-      "origPrice": 150.0,
-      "discountPct": 25,
-      "reviews": 25,
-      "sizes": [
-        "S",
-        "M"
-      ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-rl-fleece-relaxed-fit-sweatshirt?ID=26202910"
-    },
-    {
       "id": "26204227",
       "webId": "26204227",
       "title": "Men's Double-Knit Flight Bomber Jacket",
@@ -791,6 +775,21 @@
         "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-double-knit-flight-bomber-jacket?ID=26204227"
+    },
+    {
+      "id": "26202910",
+      "webId": "26202910",
+      "title": "Men's RL Fleece Relaxed-Fit Sweatshirt",
+      "department": "Men's",
+      "saleTag": "Men's Sale",
+      "salePrice": 112.5,
+      "origPrice": 150.0,
+      "discountPct": 25,
+      "reviews": 25,
+      "sizes": [
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-rl-fleece-relaxed-fit-sweatshirt?ID=26202910"
     },
     {
       "id": "26203016",
