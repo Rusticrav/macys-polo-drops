@@ -1,5 +1,518 @@
 {
-  "updated_at": "2027-01-01T01:04:37.367107+00:00",
-  "deals": [],
+  "updated_at": "2027-01-01T01:10:09.941975+00:00",
+  "deals": [
+    {
+      "id": "18154230",
+      "webId": "18154230",
+      "title": "Men's Classic-Fit Soft Cotton Polo Shirt",
+      "department": "Men's",
+      "saleTag": "Last Act",
+      "salePrice": 70.8,
+      "origPrice": 118.0,
+      "discountPct": 40,
+      "reviews": 891,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-soft-cotton-polo?ID=18154230"
+    },
+    {
+      "id": "26644627",
+      "webId": "26644627",
+      "title": "Women's Quilted Velboa-Lined Jacket, Created for Macy's",
+      "department": "Women's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 67.99,
+      "origPrice": 225.0,
+      "discountPct": 70,
+      "reviews": 57,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/lauren-ralph-lauren-womens-quilted-velboa-lined-jacket?ID=26644627"
+    },
+    {
+      "id": "12693526",
+      "webId": "12693526",
+      "title": "Women's Hooded Water-Resistant A-Line Raincoat, Created for Macy's",
+      "department": "Women's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 67.99,
+      "origPrice": 225.0,
+      "discountPct": 70,
+      "reviews": 84,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/lauren-ralph-lauren-womens-hooded-a-line-raincoat?ID=12693526"
+    },
+    {
+      "id": "23784048",
+      "webId": "23784048",
+      "title": "Women's Hooded Quilted Coat",
+      "department": "Women's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 73.49,
+      "origPrice": 245.0,
+      "discountPct": 70,
+      "reviews": 3324,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/lauren-ralph-lauren-womens-hooded-quilted-coat-p-xs-xxl?ID=23784048"
+    },
+    {
+      "id": "26601932",
+      "webId": "26601932",
+      "title": "Petite Hooded Diamond-Quilted Coat",
+      "department": "Women's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 73.49,
+      "origPrice": 245.0,
+      "discountPct": 70,
+      "reviews": 17,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/lauren-ralph-lauren-petite-hooded-diamond-quilted-coat-created-for-macys?ID=26601932"
+    },
+    {
+      "id": "23784051",
+      "webId": "23784051",
+      "title": "Women's Hooded Anorak Quilted Coat",
+      "department": "Women's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 73.49,
+      "origPrice": 245.0,
+      "discountPct": 70,
+      "reviews": 1038,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/lauren-ralph-lauren-womens-hooded-anorak-quilted-coat-p-xs-xxl?ID=23784051"
+    },
+    {
+      "id": "26644625",
+      "webId": "26644625",
+      "title": "Women's Diamond-Quilted Coat, Created for Macy's",
+      "department": "Women's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 73.99,
+      "origPrice": 245.0,
+      "discountPct": 70,
+      "reviews": 80,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/lauren-ralph-lauren-womens-diamond-quilted-coat?ID=26644625"
+    },
+    {
+      "id": "26644623",
+      "webId": "26644623",
+      "title": "Women's Hooded Quilted Coat, Created for Macy's",
+      "department": "Women's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 73.99,
+      "origPrice": 245.0,
+      "discountPct": 70,
+      "reviews": 33,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/lauren-ralph-lauren-womens-hooded-quilted-coat?ID=26644623"
+    },
+    {
+      "id": "18241267",
+      "webId": "18241267",
+      "title": "Women's Faux-Fur Hooded Puffer Coat",
+      "department": "Women's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 97.99,
+      "origPrice": 325.0,
+      "discountPct": 70,
+      "reviews": 1581,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/lauren-ralph-lauren-womens-faux-fur-hooded-puffer-coat?ID=18241267"
+    },
+    {
+      "id": "26645792",
+      "webId": "26645792",
+      "title": "Women's Hooded Puffer Coat, Created for Macy's",
+      "department": "Women's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 97.99,
+      "origPrice": 325.0,
+      "discountPct": 70,
+      "reviews": 11,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/lauren-ralph-lauren-womens-hooded-puffer-coat?ID=26645792"
+    },
+    {
+      "id": "27328871",
+      "webId": "27328871",
+      "title": "Women's Single-Breasted Walker Coat, Created for Macy's",
+      "department": "Women's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 108.99,
+      "origPrice": 365.0,
+      "discountPct": 70,
+      "reviews": 43,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/lauren-ralph-lauren-womens-single-breasted-walker-coat?ID=27328871"
+    },
+    {
+      "id": "23951209",
+      "webId": "23951209",
+      "title": "Women's Single-Breasted Walker Coat",
+      "department": "Women's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 108.99,
+      "origPrice": 365.0,
+      "discountPct": 70,
+      "reviews": 2113,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/lauren-ralph-lauren-womens-single-breasted-walker-coat-0p-18?ID=23951209"
+    },
+    {
+      "id": "26602693",
+      "webId": "26602693",
+      "title": "Petite Faux-Fur Hooded Puffer Coat",
+      "department": "Women's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 109.49,
+      "origPrice": 365.0,
+      "discountPct": 70,
+      "reviews": 7,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/lauren-ralph-lauren-petite-faux-fur-hooded-puffer-coat-created-for-macys?ID=26602693"
+    },
+    {
+      "id": "26645430",
+      "webId": "26645430",
+      "title": "Women's Hooded Down Quilted Coat",
+      "department": "Women's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 109.99,
+      "origPrice": 365.0,
+      "discountPct": 70,
+      "reviews": 28,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/lauren-ralph-lauren-womens-hooded-down-channel-quilted-coat-created-for-macys?ID=26645430"
+    },
+    {
+      "id": "23951208",
+      "webId": "23951208",
+      "title": "Women's Faux-Fur Hooded Puffer Coat",
+      "department": "Women's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 109.99,
+      "origPrice": 365.0,
+      "discountPct": 70,
+      "reviews": 2635,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/lauren-ralph-lauren-womens-faux-fur-hooded-puffer-coat-p-xs-xxl?ID=23951208"
+    },
+    {
+      "id": "18175996",
+      "webId": "18175996",
+      "title": "Plus Size Faux-Fur-Trim Hooded Puffer Coat",
+      "department": "Women's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 119.99,
+      "origPrice": 400.0,
+      "discountPct": 70,
+      "reviews": 106,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/lauren-ralph-lauren-plus-size-faux-fur-trim-hooded-puffer-coat?ID=18175996"
+    },
+    {
+      "id": "6697475",
+      "webId": "6697475",
+      "title": "Men's Microfiber Plaid Shawl Collar Robe",
+      "department": "Men's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 62.5,
+      "origPrice": 125.0,
+      "discountPct": 50,
+      "reviews": 980,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-microfiber-plaid-shawl-collar-robe?ID=6697475"
+    },
+    {
+      "id": "26712524",
+      "webId": "26712524",
+      "title": "Women's Faux-Fur-Collar Diamond Quilted Jacket",
+      "department": "Women's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 124.99,
+      "origPrice": 249.0,
+      "discountPct": 50,
+      "reviews": 6,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/lauren-ralph-lauren-womens-faux-fur-collar-diamond-quilted-jacket?ID=26712524"
+    },
+    {
+      "id": "26712514",
+      "webId": "26712514",
+      "title": "Women's Belted Single-Breasted Wool-Blend Coat",
+      "department": "Women's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 149.99,
+      "origPrice": 299.0,
+      "discountPct": 50,
+      "reviews": 13,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/lauren-ralph-lauren-womens-belted-single-breasted-wool-blend-coat?ID=26712514"
+    },
+    {
+      "id": "21357021",
+      "webId": "21357021",
+      "title": "Men's The Gorham Glossed Down Jacket",
+      "department": "Men's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 199.99,
+      "origPrice": 398.0,
+      "discountPct": 50,
+      "reviews": 88,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-the-gorham-glossed-down-jacket?ID=21357021"
+    },
+    {
+      "id": "4589776",
+      "webId": "4589776",
+      "title": "Men's Estate-Rib Cotton Quarter-Zip Sweater",
+      "department": "Men's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 79.99,
+      "origPrice": 145.0,
+      "discountPct": 45,
+      "reviews": 2739,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-estate-rib-cotton-quarter-zip-pullover?ID=4589776"
+    },
+    {
+      "id": "29596521",
+      "webId": "29596521",
+      "title": "Men's Hooded Jersey",
+      "department": "Men's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 39.99,
+      "origPrice": 69.5,
+      "discountPct": 42,
+      "reviews": 42,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-hooded-jersey?ID=29596521"
+    },
+    {
+      "id": "17951018",
+      "webId": "17951018",
+      "title": "Men's Luxury Jersey Quarter-Zip Pullover Sweater",
+      "department": "Men's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 89.99,
+      "origPrice": 150.0,
+      "discountPct": 40,
+      "reviews": 499,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-luxury-jersey-quarter-zip-pullover?ID=17951018"
+    },
+    {
+      "id": "26219201",
+      "webId": "26219201",
+      "title": "Men's Houndstooth Regular-Fit Estate-Rib Vest",
+      "department": "Men's",
+      "saleTag": "Clearance",
+      "salePrice": 118.8,
+      "origPrice": 198.0,
+      "discountPct": 40,
+      "reviews": 37,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-houndstooth-regular-fit-estate-rib-vest?ID=26219201"
+    },
+    {
+      "id": "26219428",
+      "webId": "26219428",
+      "title": "Men's Colden Packable Water-Resistant Down Jacket",
+      "department": "Men's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 159.99,
+      "origPrice": 268.0,
+      "discountPct": 40,
+      "reviews": 44,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-colden-packable-water-resistant-down-jacket?ID=26219428"
+    },
+    {
+      "id": "12201491",
+      "webId": "12201491",
+      "title": "Men's Beaton Quilted Water-Repellent Full-Zip Jacket",
+      "department": "Men's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 179.99,
+      "origPrice": 298.0,
+      "discountPct": 40,
+      "reviews": 276,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-beaton-quilted-water-repellent-full-zip-jacket?ID=12201491"
+    },
+    {
+      "id": "11455950",
+      "webId": "11455950",
+      "title": "Men's Garment-Dyed Oxford Shirt",
+      "department": "Men's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 79.99,
+      "origPrice": 130.0,
+      "discountPct": 38,
+      "reviews": 1120,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-garment-dyed-oxford-shirt?ID=11455950"
+    },
+    {
+      "id": "15912848",
+      "webId": "15912848",
+      "title": "Men's Garment-Dyed Oxford Shirt",
+      "department": "Men's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 79.99,
+      "origPrice": 130.0,
+      "discountPct": 38,
+      "reviews": 882,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-the-iconic-cotton-oxford-shirt?ID=15912848"
+    },
+    {
+      "id": "11452770",
+      "webId": "11452770",
+      "title": "Men's Cotton Crewneck Sweater",
+      "department": "Men's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 99.99,
+      "origPrice": 145.0,
+      "discountPct": 31,
+      "reviews": 603,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-cotton-crewneck-sweater?ID=11452770"
+    },
+    {
+      "id": "16674083",
+      "webId": "16674083",
+      "title": "Men's 5 +1 Free Bonus Pack, Classic-Fit Cotton Boxer Briefs",
+      "department": "Men's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 59.62,
+      "origPrice": 79.5,
+      "discountPct": 25,
+      "reviews": 926,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-5-1-free-bonus-pack.-classic-fit-cotton-boxer-briefs?ID=16674083"
+    },
+    {
+      "id": "26218670",
+      "webId": "26218670",
+      "title": "Men's Quilted Corduroy Barn Coat",
+      "department": "Men's",
+      "saleTag": "Men's Sale",
+      "salePrice": 276.0,
+      "origPrice": 368.0,
+      "discountPct": 25,
+      "reviews": 5,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-quilted-corduroy-barn-coat?ID=26218670"
+    },
+    {
+      "id": "10502776",
+      "webId": "10502776",
+      "title": "Men's Cable-Knit Cotton Sweater",
+      "department": "Men's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 119.99,
+      "origPrice": 145.0,
+      "discountPct": 17,
+      "reviews": 463,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-cable-knit-cotton-sweater?ID=10502776"
+    }
+  ],
   "restock_alerts": []
 }
