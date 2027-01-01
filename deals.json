@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T17:09:42.424830+00:00",
+  "updated_at": "2027-01-01T17:57:56.671591+00:00",
   "deals": [
     {
       "id": "18154230",
@@ -125,21 +125,6 @@
         "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-estate-rib-cotton-quarter-zip-pullover?ID=4589776"
-    },
-    {
-      "id": "29596521",
-      "webId": "29596521",
-      "title": "Men's Hooded Jersey",
-      "department": "Men's",
-      "saleTag": "Limited-Time Special",
-      "salePrice": 39.99,
-      "origPrice": 69.5,
-      "discountPct": 42,
-      "reviews": 46,
-      "sizes": [
-        "M"
-      ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-hooded-jersey?ID=29596521"
     },
     {
       "id": "10912613",
@@ -483,19 +468,19 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-hybrid-mockneck-regular-fit-full-zip-cardigan?ID=26234357"
     },
     {
-      "id": "26219428",
-      "webId": "26219428",
-      "title": "Men's Colden Packable Water-Resistant Down Jacket",
+      "id": "17951071",
+      "webId": "17951071",
+      "title": "Men's The Beaton Quilted Utility Vest",
       "department": "Men's",
       "saleTag": "Limited-Time Special",
       "salePrice": 159.99,
       "origPrice": 268.0,
       "discountPct": 40,
-      "reviews": 45,
+      "reviews": 106,
       "sizes": [
         "S"
       ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-colden-packable-water-resistant-down-jacket?ID=26219428"
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-the-beaton-quilted-utility-vest?ID=17951071"
     },
     {
       "id": "26970620",
@@ -882,5 +867,18 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-lennox-down-hooded-water-resistant-parka?ID=26218659"
     }
   ],
-  "restock_alerts": []
+  "restock_alerts": [
+    {
+      "webId": "17951071",
+      "title": "Men's The Beaton Quilted Utility Vest",
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-the-beaton-quilted-utility-vest?ID=17951071",
+      "sizes": [
+        "S"
+      ],
+      "restocked_sizes": [
+        "S"
+      ],
+      "price": 159.99
+    }
+  ]
 }
