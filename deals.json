@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T19:36:54.270923+00:00",
+  "updated_at": "2027-01-01T20:28:24.708975+00:00",
   "deals": [
     {
       "id": "18154230",
@@ -236,22 +236,6 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-crewneck-t-shirt?ID=23786155"
     },
     {
-      "id": "15912907",
-      "webId": "15912907",
-      "title": "Men's Cotton Custom Slim Fit Mesh Polo Shirt",
-      "department": "Men's",
-      "saleTag": "Limited-Time Special",
-      "salePrice": 70.8,
-      "origPrice": 118.0,
-      "discountPct": 40,
-      "reviews": 652,
-      "sizes": [
-        "S",
-        "M"
-      ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-cotton-custom-slim-fit-mesh-polo-shirt?ID=15912907"
-    },
-    {
       "id": "17231142",
       "webId": "17231142",
       "title": "Men's Classic-Fit Stretch Mesh Polo Shirt",
@@ -266,6 +250,22 @@
         "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-stretch-mesh-polo-shirt?ID=17231142"
+    },
+    {
+      "id": "15912907",
+      "webId": "15912907",
+      "title": "Men's Cotton Custom Slim Fit Mesh Polo Shirt",
+      "department": "Men's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 70.8,
+      "origPrice": 118.0,
+      "discountPct": 40,
+      "reviews": 652,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-cotton-custom-slim-fit-mesh-polo-shirt?ID=15912907"
     },
     {
       "id": "29057515",
@@ -817,6 +817,7 @@
       "discountPct": 25,
       "reviews": 10,
       "sizes": [
+        "S",
         "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-polo-bear-long-sleeve-graphic-hoodie?ID=26203016"
@@ -885,9 +886,9 @@
   ],
   "restock_alerts": [
     {
-      "webId": "15912907",
-      "title": "Men's Cotton Custom Slim Fit Mesh Polo Shirt",
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-cotton-custom-slim-fit-mesh-polo-shirt?ID=15912907",
+      "webId": "26203016",
+      "title": "Men's Polo Bear Long-Sleeve Graphic Hoodie",
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-polo-bear-long-sleeve-graphic-hoodie?ID=26203016",
       "sizes": [
         "S",
         "M"
@@ -895,7 +896,7 @@
       "restocked_sizes": [
         "S"
       ],
-      "price": 70.8
+      "price": 141.0
     }
   ]
 }
