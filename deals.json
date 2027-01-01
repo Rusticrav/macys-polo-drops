@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T23:24:24.081296+00:00",
+  "updated_at": "2027-01-01T23:57:59.075447+00:00",
   "deals": [
     {
       "id": "18154230",
@@ -152,6 +152,7 @@
       "discountPct": 40,
       "reviews": 24,
       "sizes": [
+        "S",
         "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-womens-crew-neck-t-shirt?ID=26970608"
@@ -886,9 +887,9 @@
   ],
   "restock_alerts": [
     {
-      "webId": "26970620",
-      "title": "Women's Cable-Knit Cotton Full-Zip Hoodie Sweater",
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-womens-cable-knit-cotton-full-zip-hoodie-sweater?ID=26970620",
+      "webId": "26970608",
+      "title": "Women's Crewneck T-Shirt",
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-womens-crew-neck-t-shirt?ID=26970608",
       "sizes": [
         "S",
         "M"
@@ -896,7 +897,7 @@
       "restocked_sizes": [
         "S"
       ],
-      "price": 178.8
+      "price": 40.8
     }
   ]
 }
