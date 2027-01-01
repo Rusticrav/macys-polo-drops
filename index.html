@@ -54,7 +54,7 @@
             <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Macy's Polo Drops</h1>
             <span id="feed-source-badge" class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#C59B38]/25 text-[#F3D78B] border border-[#C59B38]/40 shrink-0">Verified Snapshot</span>
           </div>
-          <p class="text-xs text-slate-300 truncate">Men's &amp; Women's Polo Ralph Lauren &bull; Sizes S &amp; M Only</p>
+          <p class="text-xs text-slate-300 truncate">Men's &amp; Women's Polo Ralph Lauren &bull; S, M &amp; Boys XL (18-20)</p>
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
@@ -94,7 +94,7 @@
         <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm">
           <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Matching Deals</div>
           <div id="kpi-count" class="text-2xl font-extrabold text-[#0B1F3A] mt-0.5">0</div>
-          <div class="text-[11px] text-slate-500 mt-0.5">Sizes S &amp; M Only tracked</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">S, M &amp; Boys XL (18-20) tracked</div>
         </div>
         <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm">
           <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Deepest Cut</div>
@@ -136,6 +136,7 @@
             <button type="button" data-dept="all" class="dept-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#0B1F3A] text-white transition">All</button>
             <button type="button" data-dept="Men's" class="dept-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Men's Polo</button>
             <button type="button" data-dept="Women's" class="dept-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Women's Polo</button>
+            <button type="button" data-dept="Boys'" class="dept-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Boys XL</button>
           </div>
 
           <!-- Size Filter Pills (Strictly S & M) -->
@@ -143,6 +144,7 @@
             <span class="text-xs font-semibold text-slate-500 mr-1">Sizes:</span>
             <button type="button" data-size="S" class="size-btn w-9 h-8 rounded-lg text-xs font-bold bg-[#0B1F3A] text-white border border-[#0B1F3A] transition">S</button>
             <button type="button" data-size="M" class="size-btn w-9 h-8 rounded-lg text-xs font-bold bg-[#0B1F3A] text-white border border-[#0B1F3A] transition">M</button>
+            <button type="button" data-size="Boys XL" class="size-btn px-2 h-8 rounded-lg text-xs font-bold bg-[#0B1F3A] text-white border border-[#0B1F3A] transition">Boys XL</button>
           </div>
         </div>
 
@@ -345,7 +347,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
           <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
             <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">All Polo Markdowns</div>
-            <div class="font-bold text-[#0B1F3A] mt-0.5">Sizes S &amp; M Only</div>
+            <div class="font-bold text-[#0B1F3A] mt-0.5">S, M &amp; Boys XL (18-20)</div>
             <div class="text-slate-500 mt-0.5">Any price drop, Last Act, Clearance &amp; LTS</div>
           </div>
           <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3">
@@ -439,8 +441,8 @@
 
   <script>
     // Verified Macy's Polo Ralph Lauren markdowns (Dec 2026)
-    const ALLOWED_SIZES = ['S', 'M'];
-    const RESTOCK_SIZES = ['S', 'M'];
+    const ALLOWED_SIZES = ['S', 'M', 'Boys XL'];
+    const RESTOCK_SIZES = ['S', 'M', 'Boys XL'];
 
     const VERIFIED_DEALS = [
       {
@@ -573,7 +575,7 @@
       lastUpdated: 'Dec 2026 Snapshot',
       dept: 'all',
       tag: 'all',
-      sizes: new Set(['S', 'M']),
+      sizes: new Set(['S', 'M', 'Boys XL']),
       minDiscount: 0,
       search: '',
       sort: 'discount_desc',
@@ -625,7 +627,7 @@
     function normalizeSizes(sizesArr) {
       if (!Array.isArray(sizesArr)) return null;
       return sizesArr
-        .map(s => String(s).trim().toUpperCase())
+        .map(s => { const t = String(s).trim(); return /^boys\s*xl/i.test(t) ? 'Boys XL' : t.toUpperCase(); })
         .filter(s => ALLOWED_SIZES.includes(s));
     }
 
@@ -1050,7 +1052,7 @@
           webId: /^\d+$/.test(wid) ? wid : '',
           title: String(item.title || 'Polo Ralph Lauren Item'),
           color: item.color ? String(item.color) : '',
-          department: item.department === "Women's" ? "Women's" : "Men's",
+          department: item.department === "Women's" ? "Women's" : (item.department === "Boys'" ? "Boys'" : "Men's"),
           saleTag: String(item.saleTag || item.sale_tag || 'Clearance'),
           salePrice: sale,
           origPrice: orig,
@@ -1154,7 +1156,7 @@
       document.getElementById('reset-filters-btn').addEventListener('click', () => {
         state.dept = 'all';
         state.tag = 'all';
-        state.sizes = new Set(['S', 'M']);
+        state.sizes = new Set(['S', 'M', 'Boys XL']);
         state.minDiscount = 0;
         state.search = '';
         document.getElementById('search-input').value = '';

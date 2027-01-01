@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """
-Macy's Polo Ralph Lauren Markdown & Restock Monitor (Fast xAPI Edition)
-Uses Macy's xAPI JSON endpoint via curl_cffi (Chrome TLS impersonation),
-which returns HTTP 200 cleanly from GitHub Actions without Playwright blocks.
-- Queries Macy's Men's & Women's Polo Ralph Lauren Last Act, Clearance, and Sale
-  pages filtered specifically by Size S and Size M.
-- Strictly excludes Kids/Boys/Girls/Baby/Toddler items.
-- Sends Pushover alerts on new markdowns (1%+ off, Last Act, Clearance,
-  Limited-Time Special) and urgent Pushover alerts when any S or M size restocks.
+Macy's Polo Ralph Lauren Markdown & Restock Monitor (Exact SKU S/M + Boys XL 18-20)
+1. Fetches Macy's Polo Ralph Lauren Last Act, Clearance, Men's Sale, and Women's Sale
+   via Macy's xAPI JSON endpoint with curl_cffi (Chrome TLS impersonation).
+2. Strictly filters to Polo Ralph Lauren ONLY (excludes Lauren Ralph Lauren,
+   Ralph Lauren Home, Girls, Baby, Toddler, and Little Boys).
+3. Verifies REAL live inventory at the UPC/SKU level using Macy's
+   /xapi/digital/v1/product/{pid}?clientId=PROS&currencyCode=USD&_regionCode=US:
+   - Men's & Women's: strictly S and M only
+   - Big Boys': strictly XL (18-20) only
+4. Sends Pushover alerts on new markdowns (1%+ off, Last Act, Clearance,
+   Limited-Time Special) and urgent Pushover alerts when watched sizes restock.
 """
 
 import json
@@ -16,6 +19,7 @@ import re
 import time
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 from curl_cffi import requests as cffi_requests
@@ -25,13 +29,28 @@ CONFIG_PATH = BASE_DIR / "config.json"
 SEEN_PATH = BASE_DIR / "seen_deals.json"
 DEALS_PATH = BASE_DIR / "deals.json"
 
-ALLOWED_SIZES = ["S", "M"]
-MAX_PUSHES_PER_RUN = 5  # Prevent flood on initial seed run; all items still save to deals.json
+ADULT_SIZES = ["S", "M"]
+ADULT_SIZE_MAP = {
+    "S": "S",
+    "SMALL": "S",
+    "S/P": "S",
+    "M": "M",
+    "MEDIUM": "M",
+}
+BOYS_XL_TOKENS = (
+    "XL", "X-LARGE", "XLARGE", "18-20", "18/20",
+    "XL (18-20)", "XL(18-20)", "XL 18-20", "XL (18/20)",
+    "X-LARGE (18-20)", "EXTRA LARGE (18-20)",
+)
+MAX_PUSHES_PER_RUN = 5
 
-KIDS_KEYWORDS = (
-    "boys'", "boys ", "big boys", "little boys", "baby boys",
+EXCLUDED_KIDS_KEYWORDS = (
     "girls'", "girls ", "big girls", "little girls", "baby girls",
-    "toddler", "infant", "newborn", "kids", "youth", "7-16", "2t", "3t", "4t",
+    "baby boys", "little boys", "toddler", "infant", "newborn",
+    "baby ", "2t", "3t", "4t", "5t", "6x",
+)
+BIG_BOYS_KEYWORDS = (
+    "big boys", "boys'", "boys ", "youth", "8-20", "7-16",
 )
 
 
@@ -46,13 +65,26 @@ def load_json(path: Path, default):
 
 def infer_department(title: str, fallback: str) -> str:
     low = " " + title.lower() + " "
-    if any(k in low for k in KIDS_KEYWORDS):
-        return "Kids"
+    if any(k in low for k in EXCLUDED_KIDS_KEYWORDS):
+        return "Excluded"
+    if any(k in low for k in BIG_BOYS_KEYWORDS):
+        return "Boys'"
     if "women" in low or "dress" in low or "skirt" in low or "bralette" in low:
         return "Women's"
     if "men's" in low or "mens " in low:
         return "Men's"
     return fallback
+
+
+def is_boys_xl_size(raw_name: str) -> bool:
+    u = re.sub(r"\s+", " ", raw_name.strip().upper())
+    if u in BOYS_XL_TOKENS:
+        return True
+    if "18-20" in u or "18/20" in u:
+        return True
+    if u == "XL" or u.startswith("XL ") or u.startswith("XL("):
+        return True
+    return False
 
 
 def send_pushover(token: str, user: str, title: str, message: str, url: str, priority: int = 0):
@@ -77,23 +109,11 @@ def send_pushover(token: str, user: str, title: str, message: str, url: str, pri
         print(f"  Pushover sent ({resp.status}): {title}")
 
 
-def build_size_filtered_url(base_url: str, size_code: str) -> str:
-    """Insert Macy's native Size facet into a Brand-filtered category URL."""
-    # Example: .../Brand/Polo%20Ralph%20Lauren?id=139742
-    #       -> .../Brand,Size/Polo%20Ralph%20Lauren,S?id=139742
-    if "/Brand/" in base_url:
-        return base_url.replace("/Brand/", "/Brand,Size/", 1).replace(
-            "Polo%20Ralph%20Lauren", f"Polo%20Ralph%20Lauren,{size_code}", 1
-        )
-    return base_url
-
-
-def fetch_xapi_json(page_url: str):
+def fetch_xapi_page(page_url: str):
     parsed = urllib.parse.urlparse(page_url)
     xapi_url = f"https://www.macys.com/xapi/discover/v1/page?pathname={urllib.parse.quote(parsed.path)}"
     if parsed.query:
         xapi_url += f"&{parsed.query}"
-
     headers = {
         "Accept": "application/json, text/plain, */*",
         "Accept-Language": "en-US,en;q=0.9",
@@ -112,7 +132,7 @@ def fetch_xapi_json(page_url: str):
 
 
 def extract_products_from_xapi(data: dict, url: str, dept_default: str, label_default: str) -> dict:
-    """Return {prod_id: deal_dict} extracted from Macy's xAPI JSON."""
+    """Return {prod_id: deal_dict} strictly for Polo Ralph Lauren Men's, Women's, and Big Boys' items."""
     if not data:
         return {}
 
@@ -135,20 +155,29 @@ def extract_products_from_xapi(data: dict, url: str, dept_default: str, label_de
         title = str(detail.get("name") or "").strip()
         if not title:
             continue
+
         brand = str(detail.get("brand") or "").strip().lower()
         title_low = title.lower()
         ident = prod.get("identifier", {})
-        rel_url_check = str(ident.get("productUrl") or "").lower()
+        rel_url = str(ident.get("productUrl") or f"/shop/product/?ID={pid}")
+        rel_url_low = rel_url.lower()
+
         # Strictly Polo Ralph Lauren ONLY — block Lauren Ralph Lauren, Ralph Lauren Home, etc.
-        if "lauren ralph lauren" in brand or "lauren ralph lauren" in title_low or "lauren-ralph-lauren" in rel_url_check:
+        if (
+            "lauren ralph lauren" in brand
+            or "lauren ralph lauren" in title_low
+            or "lauren-ralph-lauren" in rel_url_low
+            or "ralph lauren home" in brand
+            or "ralph-lauren-home" in rel_url_low
+        ):
             continue
         if brand and "polo ralph lauren" not in brand:
             continue
-        if not brand and "polo-ralph-lauren" not in rel_url_check and "polo" not in title_low:
+        if not brand and "polo-ralph-lauren" not in rel_url_low and "polo" not in title_low:
             continue
 
         dept = infer_department(title, dept_default)
-        if dept == "Kids":
+        if dept == "Excluded":
             continue
 
         pricing_blob = json.dumps(prod.get("pricing", {}))
@@ -170,10 +199,7 @@ def extract_products_from_xapi(data: dict, url: str, dept_default: str, label_de
         else:
             sale_tag = label_default
 
-        ident = prod.get("identifier", {})
-        rel_url = ident.get("productUrl") or f"/shop/product/?ID={pid}"
         full_url = rel_url if rel_url.startswith("http") else f"https://www.macys.com{rel_url}"
-
         results[pid] = {
             "id": pid,
             "webId": pid,
@@ -190,35 +216,108 @@ def extract_products_from_xapi(data: dict, url: str, dept_default: str, label_de
     return results
 
 
-def check_product_xapi_sm(url: str) -> tuple:
-    """Check a single product URL via xAPI for in-stock S/M sizes and current price."""
-    data = fetch_xapi_json(url)
+def map_size_for_dept(raw_name: str, dept: str):
+    if not raw_name:
+        return None
+    if dept == "Boys'":
+        return "Boys XL" if is_boys_xl_size(raw_name) else None
+    u = raw_name.strip().upper()
+    return ADULT_SIZE_MAP.get(u)
+
+
+def parse_availability_from_product_json(data: dict, dept: str) -> tuple:
+    """
+    Strictly extract ONLY verified in-stock target sizes from Macy's
+    /xapi/digital/v1/product/{pid} JSON:
+    - Men's / Women's: S, M
+    - Boys': Boys XL (18-20)
+    """
     if not data:
         return [], None
 
-    found = []
-    size_names = {"S": "S", "SMALL": "S", "M": "M", "MEDIUM": "M"}
+    prod = None
+    if isinstance(data.get("product"), list) and data["product"]:
+        prod = data["product"][0]
+    elif isinstance(data.get("product"), dict):
+        prod = data["product"]
+    else:
+        prod = data
+
+    size_id_to_target = {}
+    traits = prod.get("traits", {}) if isinstance(prod, dict) else {}
+    sizes_obj = traits.get("sizes", {}) if isinstance(traits, dict) else {}
+    size_map = sizes_obj.get("sizeMap", {}) if isinstance(sizes_obj, dict) else {}
+
+    direct_avail = set()
+    if isinstance(size_map, dict):
+        for sid, sinfo in size_map.items():
+            if not isinstance(sinfo, dict):
+                continue
+            raw_name = str(sinfo.get("displayName") or sinfo.get("name") or "")
+            mapped = map_size_for_dept(raw_name, dept)
+            if mapped:
+                size_id_to_target[str(sid)] = mapped
+                if sinfo.get("available") is True:
+                    direct_avail.add(mapped)
+
+    upc_avail = set()
+    saw_upcs = False
+    rels = prod.get("relationships", {}) if isinstance(prod, dict) else {}
+    upcs = rels.get("upcs", {}) if isinstance(rels, dict) else {}
+    if isinstance(upcs, dict) and upcs:
+        saw_upcs = True
+        for _, uinfo in upcs.items():
+            if not isinstance(uinfo, dict):
+                continue
+            avail_obj = uinfo.get("availability", {})
+            is_avail = isinstance(avail_obj, dict) and (
+                avail_obj.get("available") is True or avail_obj.get("inStock") is True
+            )
+            if not is_avail:
+                continue
+
+            utraits = uinfo.get("traits", {})
+            usizes = utraits.get("sizes", {}) if isinstance(utraits, dict) else {}
+            sel_sid = str(usizes.get("selectedSize") or "").strip()
+            if sel_sid in size_id_to_target:
+                upc_avail.add(size_id_to_target[sel_sid])
+            else:
+                uname = str(usizes.get("sizeName") or usizes.get("displayName") or "")
+                mapped = map_size_for_dept(uname, dept)
+                if mapped:
+                    upc_avail.add(mapped)
+
     prices = []
+    pricing_str = json.dumps(prod.get("pricing", {})) if isinstance(prod, dict) else ""
+    for m in re.findall(r"\$([0-9,]+(?:\.[0-9]{2})?)", pricing_str):
+        prices.append(float(m.replace(",", "")))
+    lowest_price = min(prices) if prices else None
 
-    def walk(obj):
-        if isinstance(obj, dict):
-            name = str(obj.get("name") or obj.get("displayName") or "").strip().upper()
-            if name in size_names and obj.get("available") is True:
-                mapped = size_names[name]
-                if mapped not in found:
-                    found.append(mapped)
-            for k, v in obj.items():
-                if k in ("formattedValue", "value") and isinstance(v, str) and "$" in v:
-                    for m in re.findall(r"\$([0-9,]+(?:\.[0-9]{2})?)", v):
-                        prices.append(float(m.replace(",", "")))
-                walk(v)
-        elif isinstance(obj, list):
-            for item in obj:
-                walk(item)
+    final_set = upc_avail if saw_upcs else direct_avail
+    order = ["Boys XL"] if dept == "Boys'" else ADULT_SIZES
+    ordered = [s for s in order if s in final_set]
+    return ordered, lowest_price
 
-    walk(data)
-    ordered = [s for s in ALLOWED_SIZES if s in found]
-    return ordered, (min(prices) if prices else None)
+
+def check_product_live_sizes(prod_id: str, dept: str, url: str = "") -> tuple:
+    """Fetch exact live UPC stock for a product ID via Macy's digital product xAPI."""
+    if not prod_id or not prod_id.isdigit():
+        return [], None, 0
+    api_url = f"https://www.macys.com/xapi/digital/v1/product/{prod_id}?clientId=PROS&currencyCode=USD&_regionCode=US"
+    headers = {
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": url or f"https://www.macys.com/shop/product/?ID={prod_id}",
+        "Origin": "https://www.macys.com",
+    }
+    try:
+        resp = cffi_requests.get(api_url, headers=headers, impersonate="chrome124", timeout=20)
+        if resp.status_code != 200 or not resp.text.strip().startswith("{"):
+            return [], None, resp.status_code
+        sizes, price = parse_availability_from_product_json(resp.json(), dept)
+        return sizes, price, resp.status_code
+    except Exception:
+        return [], None, -1
 
 
 def main():
@@ -232,53 +331,60 @@ def main():
     alert_tags = set(cfg.get("alert_on_tags", ["Last Act", "Clearance", "Limited-Time Special"]))
 
     sale_sizes_state = seen.get("_sale_sizes", {})
-    all_deals = {}       # pid -> deal dict
-    sm_stock_map = {}    # pid -> set of verified in-stock sizes from {"S", "M"}
+    all_deals = {}
 
     for entry in cfg.get("urls", []):
         base_url = entry["url"]
         dept_default = entry.get("department", "Men's")
         label_default = entry.get("label", "Clearance")
         print(f"Scanning {dept_default} ({label_default})...")
+        data = fetch_xapi_page(base_url)
+        prods = extract_products_from_xapi(data, base_url, dept_default, label_default)
+        print(f"  Extracted {len(prods)} strict Polo Ralph Lauren candidates (Men's/Women's/Big Boys)")
+        for pid, deal in prods.items():
+            if pid not in all_deals:
+                all_deals[pid] = deal
+            elif deal["saleTag"] == "Last Act":
+                all_deals[pid]["saleTag"] = "Last Act"
+        time.sleep(0.4)
 
-        # 1. Fetch Size S and Size M filtered pages directly via xAPI (HTTP 200)
-        for sz in ALLOWED_SIZES:
-            sz_url = build_size_filtered_url(base_url, sz)
-            data = fetch_xapi_json(sz_url)
-            prods = extract_products_from_xapi(data, base_url, dept_default, label_default)
-            print(f"  Size {sz}: {len(prods)} Polo items in stock")
-            for pid, deal in prods.items():
-                if pid not in all_deals:
-                    all_deals[pid] = deal
-                elif deal["saleTag"] == "Last Act":
-                    all_deals[pid]["saleTag"] = "Last Act"
-                sm_stock_map.setdefault(pid, set()).add(sz)
-            time.sleep(0.5)
+    candidates = [
+        d for d in all_deals.values()
+        if d["discountPct"] >= min_discount or d["saleTag"] in alert_tags
+    ]
+    print(f"Verifying exact UPC stock (S/M for Adults, XL 18-20 for Boys) on {len(candidates)} Polo items...")
 
-        # 2. Also fetch unfiltered page so sold-out S/M sale items are tracked for future S/M restocks
-        unfiltered_data = fetch_xapi_json(base_url)
-        unfiltered_prods = extract_products_from_xapi(unfiltered_data, base_url, dept_default, label_default)
-        for pid in unfiltered_prods:
-            sm_stock_map.setdefault(pid, set())
-        time.sleep(0.5)
+    stock_results = {}
+    status_counts = {}
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futs = {pool.submit(check_product_live_sizes, d["id"], d["department"], d["url"]): d["id"] for d in candidates}
+        for fut in as_completed(futs):
+            pid = futs[fut]
+            sizes, live_price, status = fut.result()
+            stock_results[pid] = (sizes, live_price, status)
+            status_counts[status] = status_counts.get(status, 0) + 1
+
+    print(f"  Product xAPI HTTP status summary: {status_counts}")
 
     qualifying = []
     restock_alerts = []
-    pending_pushes = []  # (priority_rank, urgent, title, body, url, pid, sale_price)
+    pending_pushes = []
 
-    for pid, live_set in sm_stock_map.items():
-        live_sizes = [s for s in ALLOWED_SIZES if s in live_set]
+    for deal in candidates:
+        pid = deal["id"]
+        live_sizes, live_price, status = stock_results.get(pid, ([], None, 0))
+        if live_price and live_price < deal["salePrice"]:
+            deal["salePrice"] = live_price
+            if deal["origPrice"] > live_price:
+                deal["discountPct"] = int(round(((deal["origPrice"] - live_price) / deal["origPrice"]) * 100))
+
         had_history = pid in sale_sizes_state
         prev_sizes = set(sale_sizes_state.get(pid, []))
-        newly_restocked_sm = [s for s in live_sizes if s not in prev_sizes] if had_history else []
-        sale_sizes_state[pid] = live_sizes
+        newly_restocked = [s for s in live_sizes if s not in prev_sizes] if had_history else []
+        if status == 200:
+            sale_sizes_state[pid] = live_sizes
 
-        if not live_sizes or pid not in all_deals:
-            continue
-
-        deal = all_deals[pid]
-        is_markdown = deal["discountPct"] >= min_discount or deal["saleTag"] in alert_tags
-        if not is_markdown:
+        if not live_sizes:
             continue
 
         deal["sizes"] = live_sizes
@@ -286,7 +392,7 @@ def main():
 
         prev_price = seen.get(pid)
         is_new_or_lower = prev_price is None or deal["salePrice"] < float(prev_price)
-        sizes_text = ", ".join(live_sizes)
+        sizes_text = ", ".join("Boys XL (18-20)" if s == "Boys XL" else s for s in live_sizes)
         savings = max(0.0, deal["origPrice"] - deal["salePrice"])
 
         if is_new_or_lower:
@@ -294,7 +400,7 @@ def main():
             body = (
                 f"{deal['department']} | {deal['saleTag']} | Web ID: {pid}\n"
                 f"Now ${deal['salePrice']:.2f} (was ${deal['origPrice']:.2f} — {deal['discountPct']}% off, save ${savings:.2f})\n"
-                f"Sizes (S/M): {sizes_text}"
+                f"Verified In-Stock: {sizes_text}"
             )
             pending_pushes.append((
                 (tag_boost, -deal["discountPct"], deal["salePrice"]),
@@ -302,96 +408,96 @@ def main():
                 f"Macy's Polo Drop: {deal['title'][:90]}",
                 body,
                 deal["url"],
-                pid,
-                deal["salePrice"],
             ))
-            # Mark all discovered deals as seen so initial run doesn't repeat them next cycle
             seen[pid] = deal["salePrice"]
-        elif newly_restocked_sm:
+        elif newly_restocked:
+            restocked_text = ", ".join("Boys XL (18-20)" if s == "Boys XL" else s for s in newly_restocked)
             body = (
-                f"SALE ITEM RESTOCKED (S/M)! | {deal['department']} | {deal['saleTag']} | Web ID: {pid}\n"
-                f"Restocked sizes: {', '.join(newly_restocked_sm)}\n"
-                f"In-stock (S/M): {sizes_text}\n"
+                f"SALE ITEM RESTOCKED! | {deal['department']} | {deal['saleTag']} | Web ID: {pid}\n"
+                f"Restocked sizes: {restocked_text}\n"
+                f"Verified In-Stock: {sizes_text}\n"
                 f"Sale price: ${deal['salePrice']:.2f} (was ${deal['origPrice']:.2f} — {deal['discountPct']}% off)"
             )
             pending_pushes.append((
                 (-1, -deal["discountPct"], deal["salePrice"]),
                 True,
-                f"SALE RESTOCK ({'/'.join(newly_restocked_sm)}): {deal['title'][:80]}",
+                f"SALE RESTOCK ({restocked_text}): {deal['title'][:75]}",
                 body,
                 deal["url"],
-                pid,
-                deal["salePrice"],
             ))
             restock_alerts.append({
                 "webId": pid,
                 "title": deal["title"],
                 "url": deal["url"],
                 "sizes": live_sizes,
-                "restocked_sizes": newly_restocked_sm,
+                "restocked_sizes": newly_restocked,
                 "price": deal["salePrice"],
             })
 
-    # Send top Pushover notifications (capped per run to avoid flood on first seed)
     pending_pushes.sort(key=lambda x: x[0])
-    for _, urgent, title, body, url, _, _ in pending_pushes[:MAX_PUSHES_PER_RUN]:
+    for _, urgent, title, body, url in pending_pushes[:MAX_PUSHES_PER_RUN]:
         try:
             send_pushover(pushover_token, pushover_user, title, body, url, priority=1 if urgent else 0)
             time.sleep(0.8)
         except Exception as exc:
             print(f"Pushover error for {title}: {exc}")
     if len(pending_pushes) > MAX_PUSHES_PER_RUN:
-        print(f"Capped Pushover at {MAX_PUSHES_PER_RUN} alerts this run ({len(pending_pushes)} total new deals saved to deals.json).")
+        print(f"Capped Pushover at {MAX_PUSHES_PER_RUN} alerts this run ({len(pending_pushes)} total new deals saved).")
 
-    # Check Manual Restock Watchlist (S & M only via xAPI)
+    # Check Manual Restock Watchlist
     restock_state = seen.get("_restock_sizes", {})
     for watch in cfg.get("restock_watchlist", []):
         w_url = watch.get("url", "")
         if not w_url:
             continue
-        w_id = str(watch.get("webId") or watch.get("id") or abs(hash(w_url)))
+        id_m = re.search(r"ID=(\d+)", w_url, re.IGNORECASE)
+        w_id = str(watch.get("webId") or (id_m.group(1) if id_m else "") or watch.get("id") or "")
         w_title = watch.get("title") or f"Macy's Item #{w_id}"
-        target_sizes = [s for s in watch.get("target_sizes", ["S", "M"]) if s in ALLOWED_SIZES] or ["S", "M"]
+        w_dept = infer_department(w_title, "Men's")
+        target_sizes = [s for s in watch.get("target_sizes", ["S", "M"]) if s in ("S", "M", "Boys XL")] or (
+            ["Boys XL"] if w_dept == "Boys'" else ["S", "M"]
+        )
         max_price = watch.get("max_price")
 
-        print(f"Checking restock watch via xAPI: {w_title} ({target_sizes})")
-        live_sizes, current_price = check_product_xapi_sm(w_url)
+        print(f"Checking restock watch via UPC API: {w_title} ({target_sizes})")
+        live_sizes, current_price, status = check_product_live_sizes(w_id, w_dept, w_url)
         matched_sizes = [s for s in live_sizes if s in target_sizes]
 
         prev_sizes = set(restock_state.get(w_id, []))
         newly_restocked = [s for s in matched_sizes if s not in prev_sizes]
         price_ok = (max_price is None) or (current_price is None) or (current_price <= float(max_price))
 
-        if newly_restocked and price_ok:
-            price_str = f"${current_price:.2f}" if current_price is not None else "Check Macy's"
-            body = (
-                f"BACK IN STOCK (S/M)! (Web ID: {w_id})\n"
-                f"Restocked sizes: {', '.join(newly_restocked)}\n"
-                f"Available S/M sizes: {', '.join(matched_sizes)}\n"
-                f"Current price: {price_str}"
-            )
-            try:
-                send_pushover(
-                    pushover_token,
-                    pushover_user,
-                    f"RESTOCK ALERT ({'/'.join(newly_restocked)}): {w_title[:80]}",
-                    body,
-                    w_url,
-                    priority=1,
+        if status == 200:
+            if newly_restocked and price_ok:
+                price_str = f"${current_price:.2f}" if current_price is not None else "Check Macy's"
+                body = (
+                    f"BACK IN STOCK! (Web ID: {w_id})\n"
+                    f"Restocked sizes: {', '.join(newly_restocked)}\n"
+                    f"Available sizes: {', '.join(matched_sizes)}\n"
+                    f"Current price: {price_str}"
                 )
-            except Exception as exc:
-                print(f"Restock push error for {w_title}: {exc}")
+                try:
+                    send_pushover(
+                        pushover_token,
+                        pushover_user,
+                        f"RESTOCK ALERT ({'/'.join(newly_restocked)}): {w_title[:80]}",
+                        body,
+                        w_url,
+                        priority=1,
+                    )
+                except Exception as exc:
+                    print(f"Restock push error for {w_title}: {exc}")
 
-        if matched_sizes:
-            restock_alerts.append({
-                "webId": w_id,
-                "title": w_title,
-                "url": w_url,
-                "sizes": matched_sizes,
-                "restocked_sizes": newly_restocked or matched_sizes,
-                "price": current_price,
-            })
-        restock_state[w_id] = matched_sizes
+            if matched_sizes:
+                restock_alerts.append({
+                    "webId": w_id,
+                    "title": w_title,
+                    "url": w_url,
+                    "sizes": matched_sizes,
+                    "restocked_sizes": newly_restocked or matched_sizes,
+                    "price": current_price,
+                })
+            restock_state[w_id] = matched_sizes
 
     seen["_sale_sizes"] = sale_sizes_state
     seen["_restock_sizes"] = restock_state
@@ -409,7 +515,7 @@ def main():
         encoding="utf-8",
     )
     SEEN_PATH.write_text(json.dumps(seen, indent=2), encoding="utf-8")
-    print(f"Saved {len(qualifying)} live S/M Polo deals and {len(restock_alerts)} restock updates to deals.json")
+    print(f"Saved {len(qualifying)} verified Polo Ralph Lauren deals (S/M + Boys XL 18-20) and {len(restock_alerts)} restock updates to deals.json")
 
 
 if __name__ == "__main__":
