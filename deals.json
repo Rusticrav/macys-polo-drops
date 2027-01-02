@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T02:38:11.617692+00:00",
+  "updated_at": "2027-01-02T03:37:29.777372+00:00",
   "deals": [
     {
       "id": "18154230",
@@ -744,6 +744,21 @@
         "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-51-free-bonus-pack-classic-fit-cotton-jersey-crewneck-undershirts?ID=16674087"
+    },
+    {
+      "id": "26203377",
+      "webId": "26203377",
+      "title": "Men's Polo Bear Hooded Sweatshirt",
+      "department": "Men's",
+      "saleTag": "Men's Sale",
+      "salePrice": 63.75,
+      "origPrice": 85.0,
+      "discountPct": 25,
+      "reviews": 3,
+      "sizes": [
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-polo-bear-hooded-sweatshirt?ID=26203377"
     },
     {
       "id": "26202910",
