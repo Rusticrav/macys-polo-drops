@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T08:34:19.215410+00:00",
+  "updated_at": "2027-01-02T09:28:38.581762+00:00",
   "deals": [
     {
       "id": "18154230",
@@ -696,21 +696,6 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-rl-fleece-hoodie?ID=12984166"
     },
     {
-      "id": "15480721",
-      "webId": "15480721",
-      "title": "Men's 3-Pack Slim Fit Crewneck Undershirt",
-      "department": "Men's",
-      "saleTag": "Limited-Time Special",
-      "salePrice": 41.25,
-      "origPrice": 55.0,
-      "discountPct": 25,
-      "reviews": 902,
-      "sizes": [
-        "M"
-      ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-3-pack-slim-fit-crewneck-undershirt?ID=15480721"
-    },
-    {
       "id": "16674083",
       "webId": "16674083",
       "title": "Men's 5 +1 Free Bonus Pack, Classic-Fit Cotton Boxer Briefs",
@@ -846,44 +831,35 @@
         "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-womens-water-resistant-long-sleeve-quilt-jacket?ID=19179212"
+    },
+    {
+      "id": "10502776",
+      "webId": "10502776",
+      "title": "Men's Cable-Knit Cotton Sweater",
+      "department": "Men's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 119.99,
+      "origPrice": 145.0,
+      "discountPct": 17,
+      "reviews": 469,
+      "sizes": [
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-cable-knit-cotton-sweater?ID=10502776"
     }
   ],
   "restock_alerts": [
     {
-      "webId": "26219463",
-      "title": "Men's Clarkfield Bi-Swing Cotton-Blend Regular-Fit Jacket",
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-clarkfield-barn-bi-swing-jacket?ID=26219463",
+      "webId": "10502776",
+      "title": "Men's Cable-Knit Cotton Sweater",
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-cable-knit-cotton-sweater?ID=10502776",
       "sizes": [
         "M"
       ],
       "restocked_sizes": [
         "M"
       ],
-      "price": 238.8
-    },
-    {
-      "webId": "26219428",
-      "title": "Men's Colden Packable Water-Resistant Down Jacket",
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-colden-packable-water-resistant-down-jacket?ID=26219428",
-      "sizes": [
-        "M"
-      ],
-      "restocked_sizes": [
-        "M"
-      ],
-      "price": 159.99
-    },
-    {
-      "webId": "26218670",
-      "title": "Men's Quilted Corduroy Barn Coat",
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-quilted-corduroy-barn-coat?ID=26218670",
-      "sizes": [
-        "M"
-      ],
-      "restocked_sizes": [
-        "M"
-      ],
-      "price": 276.0
+      "price": 119.99
     }
   ],
   "price_watch_status": [
