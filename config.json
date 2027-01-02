@@ -1,11 +1,15 @@
 {
   "allowed_sizes": [
+    "XS",
     "S",
-    "M"
+    "M",
+    "Boys XL"
   ],
   "restock_sizes": [
+    "XS",
     "S",
-    "M"
+    "M",
+    "Boys XL"
   ],
   "min_discount_pct": 1,
   "alert_on_tags": [
@@ -15,7 +19,8 @@
   ],
   "departments": [
     "Men's",
-    "Women's"
+    "Women's",
+    "Boys'"
   ],
   "urls": [
     {
@@ -58,9 +63,24 @@
       "maxPrice": null,
       "minOff": 1,
       "sizes": [
+        "XS",
         "S",
         "M"
       ]
+    }
+  ],
+  "price_watchlist": [
+    {
+      "id": "price-26216978",
+      "webId": "26216978",
+      "title": "Men's Classic-Fit Polo Bear Mesh Polo Shirt",
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-polo-bear-mesh-polo-shirt?ID=26216978",
+      "target_sizes": [
+        "S",
+        "M"
+      ],
+      "max_price": null,
+      "baseline_price": 108.75
     }
   ],
   "restock_watchlist": [

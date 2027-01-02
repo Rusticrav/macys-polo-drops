@@ -54,7 +54,7 @@
             <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Macy's Polo Drops</h1>
             <span id="feed-source-badge" class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#C59B38]/25 text-[#F3D78B] border border-[#C59B38]/40 shrink-0">Verified Snapshot</span>
           </div>
-          <p class="text-xs text-slate-300 truncate">Men's &amp; Women's Polo Ralph Lauren &bull; S, M &amp; Boys XL (18-20)</p>
+          <p class="text-xs text-slate-300 truncate">Men's (S, M) &bull; Women's (XS, S, M) &bull; Boys' XL (18-20)</p>
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
@@ -142,6 +142,7 @@
           <!-- Size Filter Pills (Strictly S & M) -->
           <div class="flex items-center gap-1.5" role="group" aria-label="Size filter S and M">
             <span class="text-xs font-semibold text-slate-500 mr-1">Sizes:</span>
+            <button type="button" data-size="XS" class="size-btn w-9 h-8 rounded-lg text-xs font-bold bg-[#0B1F3A] text-white border border-[#0B1F3A] transition" title="Women's XS">XS</button>
             <button type="button" data-size="S" class="size-btn w-9 h-8 rounded-lg text-xs font-bold bg-[#0B1F3A] text-white border border-[#0B1F3A] transition">S</button>
             <button type="button" data-size="M" class="size-btn w-9 h-8 rounded-lg text-xs font-bold bg-[#0B1F3A] text-white border border-[#0B1F3A] transition">M</button>
             <button type="button" data-size="Boys XL" class="size-btn px-2 h-8 rounded-lg text-xs font-bold bg-[#0B1F3A] text-white border border-[#0B1F3A] transition">Boys XL</button>
@@ -221,6 +222,51 @@
     <!-- ==================== VIEW 2: WATCHLIST & RULES ==================== -->
     <section id="view-watchlist" class="hidden space-y-5">
 
+      <!-- Price Drop Watchlist Card -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-base font-bold text-[#0B1F3A]">Price Drop Watchlist</h2>
+              <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold uppercase">Pushover Urgent</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">Paste any Macy's link, <code>mcys.co</code> share link, or Web ID to get a Pushover alert the moment its price drops in your size.</p>
+          </div>
+        </div>
+
+        <form id="price-watch-form" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="sm:col-span-2">
+            <label for="price-watch-url" class="block text-xs font-semibold text-slate-700 mb-1">Macy's Product URL, mcys.co Link, or Web ID</label>
+            <input id="price-watch-url" type="text" required placeholder="https://mcys.co/4xejKn1 or https://www.macys.com/...?ID=26216978 or 26216978" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1F3A]/20" />
+          </div>
+          <div>
+            <label for="price-watch-name" class="block text-xs font-semibold text-slate-700 mb-1">Item Name (optional)</label>
+            <input id="price-watch-name" type="text" placeholder="e.g., Men's Classic-Fit Polo Bear Mesh Polo" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:bg-white" />
+          </div>
+          <div>
+            <label for="price-watch-max-price" class="block text-xs font-semibold text-slate-700 mb-1">Alert Under $ (blank = any drop)</label>
+            <input id="price-watch-max-price" type="number" min="1" step="0.01" placeholder="Leave blank for any price drop" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:bg-white" />
+          </div>
+          <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="text-xs font-semibold text-slate-700">In-Stock Sizes:</span>
+              <label class="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer"><input type="checkbox" class="price-size-cb accent-[#0B1F3A]" value="XS" /> XS (W)</label>
+              <label class="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer"><input type="checkbox" class="price-size-cb accent-[#0B1F3A]" value="S" checked /> S</label>
+              <label class="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer"><input type="checkbox" class="price-size-cb accent-[#0B1F3A]" value="M" checked /> M</label>
+              <label class="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer"><input type="checkbox" class="price-size-cb accent-[#0B1F3A]" value="Boys XL" /> Boys XL (18-20)</label>
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-[#0B1F3A] text-white text-xs font-bold hover:bg-[#16335B] transition inline-flex items-center gap-1.5">
+              <i data-lucide="trending-down" class="w-3.5 h-3.5"></i> Watch Price
+            </button>
+          </div>
+        </form>
+
+        <div class="pt-3 border-t border-slate-100">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Watched Items</h3>
+          <div id="price-watch-list" class="space-y-2"></div>
+        </div>
+      </div>
+
       <!-- Restock Alerts Card (Out-of-Stock Watcher) -->
       <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-4">
         <div class="flex items-start justify-between gap-2">
@@ -249,6 +295,7 @@
           <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-1">
             <div class="flex items-center gap-2">
               <span class="text-xs font-semibold text-slate-700">Restock Sizes (S &amp; M only):</span>
+              <label class="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer"><input type="checkbox" class="restock-size-cb accent-[#0B1F3A]" value="XS" /> XS (W)</label>
               <label class="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer"><input type="checkbox" class="restock-size-cb accent-[#0B1F3A]" value="S" checked /> S</label>
               <label class="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer"><input type="checkbox" class="restock-size-cb accent-[#0B1F3A]" value="M" checked /> M</label>
             </div>
@@ -305,6 +352,7 @@
           <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-1">
             <div class="flex items-center gap-2">
               <span class="text-xs font-semibold text-slate-700">Sizes (S &amp; M only):</span>
+              <label class="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer"><input type="checkbox" class="rule-size-cb accent-[#0B1F3A]" value="XS" /> XS (W)</label>
               <label class="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer"><input type="checkbox" class="rule-size-cb accent-[#0B1F3A]" value="S" checked /> S</label>
               <label class="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer"><input type="checkbox" class="rule-size-cb accent-[#0B1F3A]" value="M" checked /> M</label>
             </div>
@@ -441,8 +489,8 @@
 
   <script>
     // Verified Macy's Polo Ralph Lauren markdowns (Dec 2026)
-    const ALLOWED_SIZES = ['S', 'M', 'Boys XL'];
-    const RESTOCK_SIZES = ['S', 'M', 'Boys XL'];
+    const ALLOWED_SIZES = ['XS', 'S', 'M', 'Boys XL'];
+    const RESTOCK_SIZES = ['XS', 'S', 'M', 'Boys XL'];
 
     const VERIFIED_DEALS = [
       {
@@ -546,7 +594,7 @@
         department: "Women's",
         maxPrice: null,
         minOff: 1,
-        sizes: ['S', 'M']
+        sizes: ['XS', 'S', 'M']
       }
     ];
 
@@ -575,12 +623,25 @@
       lastUpdated: 'Dec 2026 Snapshot',
       dept: 'all',
       tag: 'all',
-      sizes: new Set(['S', 'M', 'Boys XL']),
+      sizes: new Set(['XS', 'S', 'M', 'Boys XL']),
       minDiscount: 0,
       search: '',
       sort: 'discount_desc',
       savedIds: new Set(loadStore('prl_saved_ids', [])),
       rules: loadStore('prl_rules', DEFAULT_RULES),
+      priceWatchlist: loadStore('prl_price_watchlist', [
+        {
+          id: 'price-26216978',
+          webId: '26216978',
+          title: "Men's Classic-Fit Polo Bear Mesh Polo Shirt",
+          url: 'https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-polo-bear-mesh-polo-shirt?ID=26216978',
+          targetSizes: ['S', 'M'],
+          maxPrice: null,
+          baselinePrice: 108.75,
+          currentPrice: 108.75,
+          dropped: false
+        }
+      ]),
       restockWatchlist: loadStore('prl_restock_watchlist', [
         {
           id: 'restock-26219463',
@@ -798,6 +859,42 @@
     }
 
     function renderWatchlist() {
+      // Price Drop Watchlist
+      const priceEl = document.getElementById('price-watch-list');
+      if (priceEl) {
+        if (state.priceWatchlist.length === 0) {
+          priceEl.innerHTML = '<p class="text-xs text-slate-400 py-2">No price watches yet. Paste any Macy\'s link or Web ID above, then tap <strong>Export config.json</strong>.</p>';
+        } else {
+          priceEl.innerHTML = state.priceWatchlist.map(w => {
+            const isDropped = Boolean(w.dropped);
+            const curStr = w.currentPrice ? formatMoney(w.currentPrice) : (w.baselinePrice ? formatMoney(w.baselinePrice) : 'Pending scan');
+            const targetStr = w.maxPrice ? ('Alert under ' + formatMoney(w.maxPrice)) : 'Alert on any drop';
+            return `
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl ${isDropped ? 'bg-amber-50 border border-amber-300' : 'bg-slate-50 border border-slate-200/80'}">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${isDropped ? 'bg-amber-600 text-white' : 'bg-slate-200 text-slate-700'}">${isDropped ? 'PRICE DROPPED!' : 'Watching Price'}</span>
+                    <span class="text-sm font-bold text-slate-900 truncate">${escapeHtml(w.title)}</span>
+                  </div>
+                  <div class="text-xs text-slate-600 mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                    <span>Current: <strong class="text-[#0B1F3A]">${escapeHtml(curStr)}</strong></span>
+                    <span>&bull; ${escapeHtml(targetStr)}</span>
+                    ${w.webId ? `<span class="font-mono text-[11px] text-slate-500">&bull; Web ID: ${escapeHtml(w.webId)}</span>` : ''}
+                    <span>&bull; Sizes: <strong class="text-[#0B1F3A]">${escapeHtml((w.targetSizes || ['S', 'M']).join(', '))}</strong></span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <a href="${escapeHtml(w.url)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-[#0B1F3A] text-white text-xs font-semibold hover:bg-[#16335B]">Macy's</a>
+                  <button type="button" data-del-price-watch="${escapeHtml(w.id)}" class="del-price-watch-btn p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition" aria-label="Remove price watch">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
       // Restock Watchlist
       const restockEl = document.getElementById('restock-list');
       if (restockEl) {
@@ -937,7 +1034,7 @@
 
     function exportConfigJson() {
       const cfg = {
-        restock_sizes: ['S', 'M'],
+        restock_sizes: ['XS', 'S', 'M', 'Boys XL'],
         allowed_sizes: Array.from(state.sizes).filter(s => ALLOWED_SIZES.includes(s)),
         min_discount_pct: Math.max(1, state.minDiscount),
         alert_on_tags: ['Last Act', 'Clearance', 'Limited-Time Special'],
@@ -965,6 +1062,15 @@
           }
         ],
         custom_rules: state.rules,
+        price_watchlist: state.priceWatchlist.map(w => ({
+          id: w.id,
+          webId: w.webId || '',
+          title: w.title,
+          url: w.url,
+          target_sizes: (w.targetSizes || ['S', 'M']).filter(s => ALLOWED_SIZES.includes(s)),
+          max_price: w.maxPrice || null,
+          baseline_price: w.baselinePrice || w.currentPrice || null
+        })),
         restock_watchlist: state.restockWatchlist.map(w => ({
           id: w.id,
           webId: w.webId || '',
@@ -1025,6 +1131,18 @@
     }
 
     function applyImportedFeed(data, silent) {
+      if (data && Array.isArray(data.price_watch_status)) {
+        data.price_watch_status.forEach(item => {
+          const match = state.priceWatchlist.find(w => (w.webId && w.webId === String(item.webId)) || w.url === item.url);
+          if (match) {
+            if (item.title) match.title = item.title;
+            if (item.current_price != null) match.currentPrice = Number(item.current_price);
+            if (item.baseline_price != null) match.baselinePrice = Number(item.baseline_price);
+            match.dropped = Boolean(item.dropped);
+          }
+        });
+        saveStore('prl_price_watchlist', state.priceWatchlist);
+      }
       if (data && Array.isArray(data.restock_alerts)) {
         state.saleRestocks = data.restock_alerts;
         data.restock_alerts.forEach(alert => {
@@ -1156,7 +1274,7 @@
       document.getElementById('reset-filters-btn').addEventListener('click', () => {
         state.dept = 'all';
         state.tag = 'all';
-        state.sizes = new Set(['S', 'M', 'Boys XL']);
+        state.sizes = new Set(['XS', 'S', 'M', 'Boys XL']);
         state.minDiscount = 0;
         state.search = '';
         document.getElementById('search-input').value = '';
@@ -1224,6 +1342,16 @@
           return;
         }
 
+        const delPriceBtn = e.target.closest('.del-price-watch-btn');
+        if (delPriceBtn) {
+          const pid = delPriceBtn.dataset.delPriceWatch;
+          state.priceWatchlist = state.priceWatchlist.filter(w => w.id !== pid);
+          saveStore('prl_price_watchlist', state.priceWatchlist);
+          renderWatchlist();
+          showToast('Removed from price watchlist');
+          return;
+        }
+
         const delRestockBtn = e.target.closest('.del-restock-btn');
         if (delRestockBtn) {
           const wid = delRestockBtn.dataset.delRestock;
@@ -1243,6 +1371,49 @@
           showToast('Rule removed');
         }
       });
+
+      // Price Watch Form
+      const priceWatchForm = document.getElementById('price-watch-form');
+      if (priceWatchForm) {
+        priceWatchForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const rawInput = document.getElementById('price-watch-url').value.trim();
+          if (!rawInput) return;
+          const sizes = Array.from(document.querySelectorAll('.price-size-cb:checked')).map(cb => cb.value);
+          if (sizes.length === 0) {
+            showToast('Pick at least one size (S, M, or Boys XL).');
+            return;
+          }
+          let url = rawInput;
+          let webId = '';
+          const idMatch = rawInput.match(/(?:ID=|\b)(\d{6,10})\b/i);
+          if (idMatch) webId = idMatch[1];
+          if (/^\d{6,10}$/.test(rawInput)) {
+            url = 'https://www.macys.com/shop/product/?ID=' + rawInput;
+          } else if (!/^https?:\/\//i.test(rawInput)) {
+            url = 'https://www.macys.com/shop/product/?ID=' + encodeURIComponent(rawInput);
+          }
+          const customName = document.getElementById('price-watch-name').value.trim();
+          const maxPriceRaw = document.getElementById('price-watch-max-price').value.trim();
+          state.priceWatchlist.unshift({
+            id: 'price-' + (webId || Date.now()),
+            webId,
+            title: customName || (webId ? ("Macy's Item #" + webId) : 'Watched Macy\'s Product'),
+            url,
+            targetSizes: sizes,
+            maxPrice: maxPriceRaw ? Number(maxPriceRaw) : null,
+            baselinePrice: null,
+            currentPrice: null,
+            dropped: false
+          });
+          saveStore('prl_price_watchlist', state.priceWatchlist);
+          document.getElementById('price-watch-url').value = '';
+          document.getElementById('price-watch-name').value = '';
+          document.getElementById('price-watch-max-price').value = '';
+          renderWatchlist();
+          showToast('Added to Price Watchlist! Tap Export config.json to sync with GitHub.');
+        });
+      }
 
       // Restock Form
       document.getElementById('restock-form').addEventListener('submit', e => {
