@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T03:37:29.777372+00:00",
+  "updated_at": "2027-01-02T04:37:53.400544+00:00",
   "deals": [
     {
       "id": "18154230",
@@ -171,21 +171,6 @@
         "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-graphic-relaxed-fit-t-shirt?ID=26203502"
-    },
-    {
-      "id": "26204114",
-      "webId": "26204114",
-      "title": "Men's Classic-Fit Camo Print T-Shirt",
-      "department": "Men's",
-      "saleTag": "Clearance",
-      "salePrice": 45.0,
-      "origPrice": 75.0,
-      "discountPct": 40,
-      "reviews": 11,
-      "sizes": [
-        "M"
-      ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-camo-print-t-shirt?ID=26204114"
     },
     {
       "id": "30306992",
@@ -744,21 +729,6 @@
         "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-51-free-bonus-pack-classic-fit-cotton-jersey-crewneck-undershirts?ID=16674087"
-    },
-    {
-      "id": "26203377",
-      "webId": "26203377",
-      "title": "Men's Polo Bear Hooded Sweatshirt",
-      "department": "Men's",
-      "saleTag": "Men's Sale",
-      "salePrice": 63.75,
-      "origPrice": 85.0,
-      "discountPct": 25,
-      "reviews": 3,
-      "sizes": [
-        "M"
-      ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-polo-bear-hooded-sweatshirt?ID=26203377"
     },
     {
       "id": "26202910",
