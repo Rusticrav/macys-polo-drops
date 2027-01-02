@@ -1,6 +1,21 @@
 {
-  "updated_at": "2027-01-02T11:58:54.568514+00:00",
+  "updated_at": "2027-01-02T12:39:00.587080+00:00",
   "deals": [
+    {
+      "id": "28922805",
+      "webId": "28922805",
+      "title": "Boys' 8-20 Striped Cotton Poplin Shirt",
+      "department": "Boys'",
+      "saleTag": "Last Act",
+      "salePrice": 23.73,
+      "origPrice": 59.5,
+      "discountPct": 60,
+      "reviews": 9,
+      "sizes": [
+        "Boys XL"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-boys-8-20-striped-cotton-poplin-shirt?ID=28922805"
+    },
     {
       "id": "18154230",
       "webId": "18154230",
@@ -42,7 +57,8 @@
       "discountPct": 38,
       "reviews": 526,
       "sizes": [
-        "S"
+        "S",
+        "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-jersey-long-sleeve-t-shirt?ID=12191313"
     },
@@ -57,8 +73,7 @@
       "discountPct": 36,
       "reviews": 692,
       "sizes": [
-        "S",
-        "M"
+        "S"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-long-sleeve-soft-cotton-polo-shirt?ID=12189282"
     },
@@ -108,21 +123,6 @@
         "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-5-1-free-bonus-pack.-classic-fit-cotton-boxer-briefs?ID=16674083"
-    },
-    {
-      "id": "16674087",
-      "webId": "16674087",
-      "title": "Men's 5+1 Free Bonus Pack, Classic-Fit Cotton Jersey Crewneck Undershirts",
-      "department": "Men's",
-      "saleTag": "Limited-Time Special",
-      "salePrice": 39.75,
-      "origPrice": 79.5,
-      "discountPct": 50,
-      "reviews": 774,
-      "sizes": [
-        "M"
-      ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-51-free-bonus-pack-classic-fit-cotton-jersey-crewneck-undershirts?ID=16674087"
     },
     {
       "id": "16674088",
@@ -538,6 +538,7 @@
       "discountPct": 38,
       "reviews": 109,
       "sizes": [
+        "S",
         "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-double-knit-jogger-pants?ID=17950775"
@@ -660,7 +661,7 @@
       "discountPct": 25,
       "reviews": 21,
       "sizes": [
-        "S"
+        "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-double-knit-flight-bomber-jacket?ID=26204227"
     },
@@ -728,6 +729,21 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-womens-water-resistant-long-sleeve-quilt-jacket?ID=19179212"
     },
     {
+      "id": "30017275",
+      "webId": "30017275",
+      "title": "Women's Water-Resistant Long-Sleeve Quilt Jacket",
+      "department": "Women's",
+      "saleTag": "Clearance",
+      "salePrice": 373.5,
+      "origPrice": 498.0,
+      "discountPct": 25,
+      "reviews": 12,
+      "sizes": [
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-womens-water-resistant-long-sleeve-quilt-jacket?ID=30017275"
+    },
+    {
       "id": "10502776",
       "webId": "10502776",
       "title": "Men's Cable-Knit Cotton Sweater",
@@ -743,7 +759,46 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-cable-knit-cotton-sweater?ID=10502776"
     }
   ],
-  "restock_alerts": [],
+  "restock_alerts": [
+    {
+      "webId": "26204227",
+      "title": "Men's Double-Knit Flight Bomber Jacket",
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-double-knit-flight-bomber-jacket?ID=26204227",
+      "sizes": [
+        "M"
+      ],
+      "restocked_sizes": [
+        "M"
+      ],
+      "price": 112.5
+    },
+    {
+      "webId": "17950775",
+      "title": "Men's Double-Knit Jogger Pants",
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-double-knit-jogger-pants?ID=17950775",
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "restocked_sizes": [
+        "S"
+      ],
+      "price": 79.99
+    },
+    {
+      "webId": "12191313",
+      "title": "Men's Classic-Fit T-Shirt",
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-jersey-long-sleeve-t-shirt?ID=12191313",
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "restocked_sizes": [
+        "M"
+      ],
+      "price": 39.99
+    }
+  ],
   "price_watch_status": [
     {
       "webId": "26216978",
