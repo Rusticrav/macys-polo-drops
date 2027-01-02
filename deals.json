@@ -1,6 +1,21 @@
 {
-  "updated_at": "2027-01-02T13:38:01.764596+00:00",
+  "updated_at": "2027-01-02T14:27:01.062081+00:00",
   "deals": [
+    {
+      "id": "28922805",
+      "webId": "28922805",
+      "title": "Boys' 8-20 Striped Cotton Poplin Shirt",
+      "department": "Boys'",
+      "saleTag": "Last Act",
+      "salePrice": 23.73,
+      "origPrice": 59.5,
+      "discountPct": 60,
+      "reviews": 9,
+      "sizes": [
+        "Boys XL"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-boys-8-20-striped-cotton-poplin-shirt?ID=28922805"
+    },
     {
       "id": "18154230",
       "webId": "18154230",
@@ -259,7 +274,8 @@
       "discountPct": 40,
       "reviews": 18,
       "sizes": [
-        "S"
+        "S",
+        "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-polo-shirt?ID=29057628"
     },
@@ -775,28 +791,29 @@
   ],
   "restock_alerts": [
     {
-      "webId": "24737263",
-      "title": "Men's Classic-Fit Crewneck Sweatshirt",
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-crewneck-sweatshirt?ID=24737263",
+      "webId": "28922805",
+      "title": "Boys' 8-20 Striped Cotton Poplin Shirt",
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-boys-8-20-striped-cotton-poplin-shirt?ID=28922805",
       "sizes": [
-        "M"
+        "Boys XL"
       ],
       "restocked_sizes": [
-        "M"
+        "Boys XL"
       ],
-      "price": 90.0
+      "price": 23.73
     },
     {
-      "webId": "21357021",
-      "title": "Men's The Gorham Glossed Down Jacket",
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-the-gorham-glossed-down-jacket?ID=21357021",
+      "webId": "29057628",
+      "title": "Men's Classic-Fit Polo Shirt",
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-polo-shirt?ID=29057628",
       "sizes": [
+        "S",
         "M"
       ],
       "restocked_sizes": [
         "M"
       ],
-      "price": 199.99
+      "price": 70.8
     }
   ],
   "price_watch_status": [
