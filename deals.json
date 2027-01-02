@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T04:37:53.400544+00:00",
+  "updated_at": "2027-01-02T05:32:43.466256+00:00",
   "deals": [
     {
       "id": "18154230",
@@ -463,7 +463,6 @@
       "discountPct": 40,
       "reviews": 24,
       "sizes": [
-        "S",
         "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-womens-cable-knit-cotton-full-zip-hoodie-sweater?ID=26970620"
@@ -731,6 +730,21 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-51-free-bonus-pack-classic-fit-cotton-jersey-crewneck-undershirts?ID=16674087"
     },
     {
+      "id": "26203377",
+      "webId": "26203377",
+      "title": "Men's Polo Bear Hooded Sweatshirt",
+      "department": "Men's",
+      "saleTag": "Men's Sale",
+      "salePrice": 63.75,
+      "origPrice": 85.0,
+      "discountPct": 25,
+      "reviews": 3,
+      "sizes": [
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-polo-bear-hooded-sweatshirt?ID=26203377"
+    },
+    {
       "id": "26202910",
       "webId": "26202910",
       "title": "Men's RL Fleece Relaxed-Fit Sweatshirt",
@@ -821,21 +835,6 @@
         "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-womens-water-resistant-long-sleeve-quilt-jacket?ID=19179212"
-    },
-    {
-      "id": "26218659",
-      "webId": "26218659",
-      "title": "Men's Lennox Down Hooded Water-Resistant Parka",
-      "department": "Men's",
-      "saleTag": "Men's Sale",
-      "salePrice": 448.5,
-      "origPrice": 598.0,
-      "discountPct": 25,
-      "reviews": 12,
-      "sizes": [
-        "S"
-      ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-lennox-down-hooded-water-resistant-parka?ID=26218659"
     }
   ],
   "restock_alerts": [],
