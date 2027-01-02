@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T10:59:06.543573+00:00",
+  "updated_at": "2027-01-02T11:28:28.285918+00:00",
   "deals": [
     {
       "id": "18154230",
@@ -743,21 +743,7 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-cable-knit-cotton-sweater?ID=10502776"
     }
   ],
-  "restock_alerts": [
-    {
-      "webId": "26970608",
-      "title": "Women's Crewneck T-Shirt",
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-womens-crew-neck-t-shirt?ID=26970608",
-      "sizes": [
-        "XS",
-        "M"
-      ],
-      "restocked_sizes": [
-        "XS"
-      ],
-      "price": 40.8
-    }
-  ],
+  "restock_alerts": [],
   "price_watch_status": [
     {
       "webId": "26216978",
