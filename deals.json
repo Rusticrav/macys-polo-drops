@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T09:28:38.581762+00:00",
+  "updated_at": "2027-01-02T10:06:46.517957+00:00",
   "deals": [
     {
       "id": "18154230",
@@ -357,21 +357,6 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-luxury-jersey-quarter-zip-pullover?ID=17951018"
     },
     {
-      "id": "24737263",
-      "webId": "24737263",
-      "title": "Men's Classic-Fit Crewneck Sweatshirt",
-      "department": "Men's",
-      "saleTag": "Clearance",
-      "salePrice": 90.0,
-      "origPrice": 150.0,
-      "discountPct": 40,
-      "reviews": 22,
-      "sizes": [
-        "M"
-      ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-crewneck-sweatshirt?ID=24737263"
-    },
-    {
       "id": "26204497",
       "webId": "26204497",
       "title": "Men's New York Embroidery Regular-Fit Sweatshirt",
@@ -496,21 +481,6 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-womens-cable-knit-cotton-full-zip-hoodie-sweater?ID=26970620"
     },
     {
-      "id": "26219463",
-      "webId": "26219463",
-      "title": "Men's Clarkfield Bi-Swing Cotton-Blend Regular-Fit Jacket",
-      "department": "Men's",
-      "saleTag": "Clearance",
-      "salePrice": 238.8,
-      "origPrice": 398.0,
-      "discountPct": 40,
-      "reviews": 11,
-      "sizes": [
-        "M"
-      ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-clarkfield-barn-bi-swing-jacket?ID=26219463"
-    },
-    {
       "id": "24083516",
       "webId": "24083516",
       "title": "Men's Twill Bomber Jacket",
@@ -557,19 +527,20 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-garment-dyed-oxford-shirt?ID=11455950"
     },
     {
-      "id": "17950775",
-      "webId": "17950775",
-      "title": "Men's Double-Knit Jogger Pants",
+      "id": "12997614",
+      "webId": "12997614",
+      "title": "Men's Classic-Fit Oxford Shirt",
       "department": "Men's",
       "saleTag": "Limited-Time Special",
       "salePrice": 79.99,
       "origPrice": 130.0,
       "discountPct": 38,
-      "reviews": 109,
+      "reviews": 445,
       "sizes": [
+        "S",
         "M"
       ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-double-knit-jogger-pants?ID=17950775"
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-oxford-shirt?ID=12997614"
     },
     {
       "id": "15912848",
@@ -587,35 +558,19 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-the-iconic-cotton-oxford-shirt?ID=15912848"
     },
     {
-      "id": "12997614",
-      "webId": "12997614",
-      "title": "Men's Classic-Fit Oxford Shirt",
+      "id": "17950775",
+      "webId": "17950775",
+      "title": "Men's Double-Knit Jogger Pants",
       "department": "Men's",
       "saleTag": "Limited-Time Special",
       "salePrice": 79.99,
       "origPrice": 130.0,
       "discountPct": 38,
-      "reviews": 445,
-      "sizes": [
-        "S",
-        "M"
-      ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-oxford-shirt?ID=12997614"
-    },
-    {
-      "id": "16800183",
-      "webId": "16800183",
-      "title": "Men's Classic-Fit Plaid Stretch Poplin Shirt",
-      "department": "Men's",
-      "saleTag": "Limited-Time Special",
-      "salePrice": 79.99,
-      "origPrice": 130.0,
-      "discountPct": 38,
-      "reviews": 255,
+      "reviews": 109,
       "sizes": [
         "M"
       ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-gingham-stretch-poplin-shirt?ID=16800183"
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-double-knit-jogger-pants?ID=17950775"
     },
     {
       "id": "29098246",
@@ -634,20 +589,49 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-plaid-brushed-oxford-shirt?ID=29098246"
     },
     {
-      "id": "13778821",
-      "webId": "13778821",
-      "title": "Men's RL Fleece Sweatshirt",
+      "id": "16800183",
+      "webId": "16800183",
+      "title": "Men's Classic-Fit Plaid Stretch Poplin Shirt",
       "department": "Men's",
       "saleTag": "Limited-Time Special",
-      "salePrice": 89.99,
+      "salePrice": 79.99,
       "origPrice": 130.0,
-      "discountPct": 31,
-      "reviews": 356,
+      "discountPct": 38,
+      "reviews": 255,
       "sizes": [
-        "S",
         "M"
       ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-rl-fleece-sweatshirt?ID=13778821"
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-gingham-stretch-poplin-shirt?ID=16800183"
+    },
+    {
+      "id": "15108796",
+      "webId": "15108796",
+      "title": "Men's Classic-Fit Short-Sleeve Oxford Shirt",
+      "department": "Men's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 79.99,
+      "origPrice": 125.0,
+      "discountPct": 36,
+      "reviews": 147,
+      "sizes": [
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-short-sleeve-oxford-shirt?ID=15108796"
+    },
+    {
+      "id": "14719982",
+      "webId": "14719982",
+      "title": "Men's Classic-Fit Cotton Polo Shirt",
+      "department": "Men's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 79.99,
+      "origPrice": 118.0,
+      "discountPct": 32,
+      "reviews": 990,
+      "sizes": [
+        "S"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-cotton-polo-shirt?ID=14719982"
     },
     {
       "id": "11452770",
@@ -666,21 +650,6 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-cotton-crewneck-sweater?ID=11452770"
     },
     {
-      "id": "25630792",
-      "webId": "25630792",
-      "title": "Men's Double-Knit Full-Zip Hoodie",
-      "department": "Men's",
-      "saleTag": "Limited-Time Special",
-      "salePrice": 99.99,
-      "origPrice": 145.0,
-      "discountPct": 31,
-      "reviews": 68,
-      "sizes": [
-        "M"
-      ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-double-knit-full-zip-hoodie?ID=25630792"
-    },
-    {
       "id": "12984166",
       "webId": "12984166",
       "title": "Men's Fleece Hoodie",
@@ -694,6 +663,21 @@
         "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-rl-fleece-hoodie?ID=12984166"
+    },
+    {
+      "id": "25630792",
+      "webId": "25630792",
+      "title": "Men's Double-Knit Full-Zip Hoodie",
+      "department": "Men's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 99.99,
+      "origPrice": 145.0,
+      "discountPct": 31,
+      "reviews": 68,
+      "sizes": [
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-double-knit-full-zip-hoodie?ID=25630792"
     },
     {
       "id": "16674083",
@@ -741,21 +725,6 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-regular-fit-graphic-t-shirt?ID=26202751"
     },
     {
-      "id": "26202910",
-      "webId": "26202910",
-      "title": "Men's RL Fleece Relaxed-Fit Sweatshirt",
-      "department": "Men's",
-      "saleTag": "Men's Sale",
-      "salePrice": 112.5,
-      "origPrice": 150.0,
-      "discountPct": 25,
-      "reviews": 25,
-      "sizes": [
-        "M"
-      ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-rl-fleece-relaxed-fit-sweatshirt?ID=26202910"
-    },
-    {
       "id": "26204227",
       "webId": "26204227",
       "title": "Men's Double-Knit Flight Bomber Jacket",
@@ -771,20 +740,19 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-double-knit-flight-bomber-jacket?ID=26204227"
     },
     {
-      "id": "26203016",
-      "webId": "26203016",
-      "title": "Men's Polo Bear Long-Sleeve Graphic Hoodie",
+      "id": "26216547",
+      "webId": "26216547",
+      "title": "Men's Polo Bear Fleece Hoodie",
       "department": "Men's",
       "saleTag": "Men's Sale",
       "salePrice": 141.0,
       "origPrice": 188.0,
       "discountPct": 25,
-      "reviews": 11,
+      "reviews": 20,
       "sizes": [
-        "S",
         "M"
       ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-polo-bear-long-sleeve-graphic-hoodie?ID=26203016"
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-polo-bear-fleece-hoodie?ID=26216547"
     },
     {
       "id": "26219133",
@@ -802,19 +770,19 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-the-southland-water-repellent-active-coat?ID=26219133"
     },
     {
-      "id": "26218670",
-      "webId": "26218670",
-      "title": "Men's Quilted Corduroy Barn Coat",
+      "id": "26245487",
+      "webId": "26245487",
+      "title": "Men's Polo Soft Modern-Fit Knit Broken-Twill Suit Jacket",
       "department": "Men's",
       "saleTag": "Men's Sale",
-      "salePrice": 276.0,
-      "origPrice": 368.0,
+      "salePrice": 261.0,
+      "origPrice": 348.0,
       "discountPct": 25,
-      "reviews": 6,
+      "reviews": 3,
       "sizes": [
         "M"
       ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-quilted-corduroy-barn-coat?ID=26218670"
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-polo-soft-modern-fit-knit-broken-twill-suit-jacket?ID=26245487"
     },
     {
       "id": "19179212",
@@ -848,20 +816,7 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-cable-knit-cotton-sweater?ID=10502776"
     }
   ],
-  "restock_alerts": [
-    {
-      "webId": "10502776",
-      "title": "Men's Cable-Knit Cotton Sweater",
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-cable-knit-cotton-sweater?ID=10502776",
-      "sizes": [
-        "M"
-      ],
-      "restocked_sizes": [
-        "M"
-      ],
-      "price": 119.99
-    }
-  ],
+  "restock_alerts": [],
   "price_watch_status": [
     {
       "webId": "26216978",
