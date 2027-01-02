@@ -1,21 +1,6 @@
 {
-  "updated_at": "2027-01-02T12:39:00.587080+00:00",
+  "updated_at": "2027-01-02T13:38:01.764596+00:00",
   "deals": [
-    {
-      "id": "28922805",
-      "webId": "28922805",
-      "title": "Boys' 8-20 Striped Cotton Poplin Shirt",
-      "department": "Boys'",
-      "saleTag": "Last Act",
-      "salePrice": 23.73,
-      "origPrice": 59.5,
-      "discountPct": 60,
-      "reviews": 9,
-      "sizes": [
-        "Boys XL"
-      ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-boys-8-20-striped-cotton-poplin-shirt?ID=28922805"
-    },
     {
       "id": "18154230",
       "webId": "18154230",
@@ -155,6 +140,21 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-6-pack-classic-fit-midrise-briefs?ID=11917962"
     },
     {
+      "id": "21357021",
+      "webId": "21357021",
+      "title": "Men's The Gorham Glossed Down Jacket",
+      "department": "Men's",
+      "saleTag": "Limited-Time Special",
+      "salePrice": 199.99,
+      "origPrice": 398.0,
+      "discountPct": 50,
+      "reviews": 88,
+      "sizes": [
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-the-gorham-glossed-down-jacket?ID=21357021"
+    },
+    {
       "id": "4589776",
       "webId": "4589776",
       "title": "Men's Estate-Rib Cotton Quarter-Zip Sweater",
@@ -196,7 +196,6 @@
       "discountPct": 40,
       "reviews": 24,
       "sizes": [
-        "XS",
         "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-womens-crew-neck-t-shirt?ID=26970608"
@@ -340,6 +339,21 @@
         "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-luxury-jersey-quarter-zip-pullover?ID=17951018"
+    },
+    {
+      "id": "24737263",
+      "webId": "24737263",
+      "title": "Men's Classic-Fit Crewneck Sweatshirt",
+      "department": "Men's",
+      "saleTag": "Clearance",
+      "salePrice": 90.0,
+      "origPrice": 150.0,
+      "discountPct": 40,
+      "reviews": 22,
+      "sizes": [
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-crewneck-sweatshirt?ID=24737263"
     },
     {
       "id": "26204497",
@@ -761,42 +775,28 @@
   ],
   "restock_alerts": [
     {
-      "webId": "26204227",
-      "title": "Men's Double-Knit Flight Bomber Jacket",
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-double-knit-flight-bomber-jacket?ID=26204227",
+      "webId": "24737263",
+      "title": "Men's Classic-Fit Crewneck Sweatshirt",
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-crewneck-sweatshirt?ID=24737263",
       "sizes": [
         "M"
       ],
       "restocked_sizes": [
         "M"
       ],
-      "price": 112.5
+      "price": 90.0
     },
     {
-      "webId": "17950775",
-      "title": "Men's Double-Knit Jogger Pants",
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-double-knit-jogger-pants?ID=17950775",
+      "webId": "21357021",
+      "title": "Men's The Gorham Glossed Down Jacket",
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-the-gorham-glossed-down-jacket?ID=21357021",
       "sizes": [
-        "S",
-        "M"
-      ],
-      "restocked_sizes": [
-        "S"
-      ],
-      "price": 79.99
-    },
-    {
-      "webId": "12191313",
-      "title": "Men's Classic-Fit T-Shirt",
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-jersey-long-sleeve-t-shirt?ID=12191313",
-      "sizes": [
-        "S",
         "M"
       ],
       "restocked_sizes": [
         "M"
       ],
-      "price": 39.99
+      "price": 199.99
     }
   ],
   "price_watch_status": [
