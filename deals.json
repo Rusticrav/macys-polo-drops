@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T14:27:01.062081+00:00",
+  "updated_at": "2027-01-02T15:00:35.711128+00:00",
   "deals": [
     {
       "id": "28922805",
@@ -728,6 +728,21 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-relaxed-fit-cable-knit-sweater?ID=26204275"
     },
     {
+      "id": "26219133",
+      "webId": "26219133",
+      "title": "Men's The Southland Water-Resistant Coat",
+      "department": "Men's",
+      "saleTag": "Men's Sale",
+      "salePrice": 223.5,
+      "origPrice": 298.0,
+      "discountPct": 25,
+      "reviews": 13,
+      "sizes": [
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-the-southland-water-repellent-active-coat?ID=26219133"
+    },
+    {
       "id": "26218670",
       "webId": "26218670",
       "title": "Men's Quilted Corduroy Barn Coat",
@@ -789,33 +804,7 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-cable-knit-cotton-sweater?ID=10502776"
     }
   ],
-  "restock_alerts": [
-    {
-      "webId": "28922805",
-      "title": "Boys' 8-20 Striped Cotton Poplin Shirt",
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-boys-8-20-striped-cotton-poplin-shirt?ID=28922805",
-      "sizes": [
-        "Boys XL"
-      ],
-      "restocked_sizes": [
-        "Boys XL"
-      ],
-      "price": 23.73
-    },
-    {
-      "webId": "29057628",
-      "title": "Men's Classic-Fit Polo Shirt",
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-polo-shirt?ID=29057628",
-      "sizes": [
-        "S",
-        "M"
-      ],
-      "restocked_sizes": [
-        "M"
-      ],
-      "price": 70.8
-    }
-  ],
+  "restock_alerts": [],
   "price_watch_status": [
     {
       "webId": "26216978",
