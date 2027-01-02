@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T06:34:29.175743+00:00",
+  "updated_at": "2027-01-02T07:44:21.304239+00:00",
   "deals": [
     {
       "id": "18154230",
@@ -25,11 +25,27 @@
       "salePrice": 118.8,
       "origPrice": 198.0,
       "discountPct": 40,
-      "reviews": 90,
+      "reviews": 91,
       "sizes": [
         "M"
       ],
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-big-pony-fleece-baseball-jacket?ID=17950989"
+    },
+    {
+      "id": "12191313",
+      "webId": "12191313",
+      "title": "Men's Classic-Fit T-Shirt",
+      "department": "Men's",
+      "saleTag": "Last Act",
+      "salePrice": 39.99,
+      "origPrice": 65.0,
+      "discountPct": 38,
+      "reviews": 524,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-jersey-long-sleeve-t-shirt?ID=12191313"
     },
     {
       "id": "12189282",
@@ -103,7 +119,7 @@
       "salePrice": 79.99,
       "origPrice": 145.0,
       "discountPct": 45,
-      "reviews": 2775,
+      "reviews": 2803,
       "sizes": [
         "S",
         "M"
