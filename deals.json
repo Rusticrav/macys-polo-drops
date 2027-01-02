@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T23:57:59.075447+00:00",
+  "updated_at": "2027-01-02T00:42:33.357331+00:00",
   "deals": [
     {
       "id": "18154230",
@@ -885,19 +885,5 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-lennox-down-hooded-water-resistant-parka?ID=26218659"
     }
   ],
-  "restock_alerts": [
-    {
-      "webId": "26970608",
-      "title": "Women's Crewneck T-Shirt",
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-womens-crew-neck-t-shirt?ID=26970608",
-      "sizes": [
-        "S",
-        "M"
-      ],
-      "restocked_sizes": [
-        "S"
-      ],
-      "price": 40.8
-    }
-  ]
+  "restock_alerts": []
 }
