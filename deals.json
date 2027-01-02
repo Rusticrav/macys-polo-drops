@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T00:42:33.357331+00:00",
+  "updated_at": "2027-01-02T01:20:36.037977+00:00",
   "deals": [
     {
       "id": "18154230",
@@ -501,21 +501,6 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-womens-cable-knit-cotton-full-zip-hoodie-sweater?ID=26970620"
     },
     {
-      "id": "12201491",
-      "webId": "12201491",
-      "title": "Men's Beaton Quilted Water-Repellent Full-Zip Jacket",
-      "department": "Men's",
-      "saleTag": "Limited-Time Special",
-      "salePrice": 179.99,
-      "origPrice": 298.0,
-      "discountPct": 40,
-      "reviews": 278,
-      "sizes": [
-        "M"
-      ],
-      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-beaton-quilted-water-repellent-full-zip-jacket?ID=12201491"
-    },
-    {
       "id": "24083516",
       "webId": "24083516",
       "title": "Men's Twill Bomber Jacket",
@@ -885,5 +870,20 @@
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-lennox-down-hooded-water-resistant-parka?ID=26218659"
     }
   ],
-  "restock_alerts": []
+  "restock_alerts": [],
+  "price_watch_status": [
+    {
+      "webId": "26216978",
+      "title": "Men's Classic-Fit Polo Bear Mesh Polo Shirt",
+      "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-polo-bear-mesh-polo-shirt?ID=26216978",
+      "current_price": 108.75,
+      "orig_price": 145.0,
+      "baseline_price": 108.75,
+      "max_price": null,
+      "sizes": [
+        "M"
+      ],
+      "dropped": false
+    }
+  ]
 }
